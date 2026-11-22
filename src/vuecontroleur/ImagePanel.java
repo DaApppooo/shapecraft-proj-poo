@@ -6,31 +6,43 @@ import modele.item.SubShape;
 import javax.swing.*;
 import java.awt.*;
 
-public class ImagePanel extends JPanel {
+public class ImagePanel extends JPanel
+{
     private Image imgBackground;
     private Image imgFront;
     private String texte;
     private ItemShape shape;
+    private double angle;
 
-
-    public void setBackground(Image _imgBackground) {
+    public void setBackground(Image _imgBackground)
+    {
         imgBackground = _imgBackground;
     }
 
-    public void setFront(Image _imgFront) {
+    public void setFront(Image _imgFront)
+    {
         imgFront = _imgFront;
     }
 
-    public void setTexte(String _texte) {
+    public void setTexte(String _texte)
+    {
         texte = _texte;
     }
 
-    public void setShape(ItemShape _shape) {
+    public void setShape(ItemShape _shape)
+    {
         shape = _shape;
     }
 
+    public void setRotation(double angle)
+    {
+        this.angle = angle;
+    }
+
     @Override
-    protected void paintComponent(Graphics g) {
+    protected void paintComponent(Graphics g_)
+    {
+        var g = (Graphics2D) g_;
         super.paintComponent(g);
 
         final int bordure = 1;
@@ -47,21 +59,24 @@ public class ImagePanel extends JPanel {
         final int widthFront = subPartWidth * 2;
         final int heigthFront = subPartHeigth * 2;
 
-
         // cadre
         g.drawRoundRect(bordure, bordure, widthBack, heigthBack, bordure, bordure);
 
 
-        if (imgBackground != null) {
-
+        g.rotate(angle);
+        if (imgBackground != null)
+        {
             g.drawImage(imgBackground, xBack, yBack, widthBack, heigthBack, this);
         }
 
-        if (imgFront != null) {
+        if (imgFront != null)
+        {
             g.drawImage(imgFront, xFront, yFront, widthFront, heigthFront, this);
         }
+        g.rotate(-angle);
 
-        if (texte != null) {
+        if (texte != null)
+        {
             Font font = g.getFont().deriveFont(Font.BOLD, 20f);
             g.setFont(font);
             g.setColor(Color.BLACK);
@@ -71,42 +86,37 @@ public class ImagePanel extends JPanel {
             g.drawString(texte, texteX, texteY);
         }
 
-        if (shape != null) {
+        if (shape != null)
+        {
 
             // TODO autres layers
             SubShape[] tabS = shape.getSubShapes(ItemShape.Layer.one);
             modele.item.Color[] tabC = shape.getColors(ItemShape.Layer.one);
 
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 4; i++)
+            {
+                // C'est quant même bcp plus clean comme ça nn ?
+                SubShape ss = tabS[i];
 
-                    SubShape ss = tabS[i];
+                if (ss != SubShape.None)
+                {
 
-                    if (ss != SubShape.None) {
+                    g.setColor(tabC[i].color);
 
-                        switch (tabC[i]) {
-                            case modele.item.Color.Red:
-                                g.setColor(Color.RED);
-                                break;
-                            case modele.item.Color.White:
-                                g.setColor(Color.WHITE);
-                                break;
-                            // TODO autres couleurs
-                        }
-
-                        switch (ss) {
-                            case SubShape.Carre:
-                                g.fillRect(xFront + (widthFront / 2) * ((i >> 1) ^ 1), yFront + (heigthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)), widthFront / 2, heigthFront / 2);
-                                break;
-                            // TODO autres formes
-                        }
-                    }
+                    ss.draw(
+                        g,
+                        new Rectangle(
+                            xFront + (widthFront / 2) * ((i >> 1) ^ 1),
+                            yFront + (heigthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)),
+                            widthFront / 2,
+                            heigthFront / 2
+                        )
+                    );
                 }
             }
-
         }
-
     }
-
+}
 
 
 

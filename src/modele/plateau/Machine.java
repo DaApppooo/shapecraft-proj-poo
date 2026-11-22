@@ -2,6 +2,7 @@ package modele.plateau;
 
 import modele.item.Item;
 
+import javax.swing.text.Position;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -47,14 +48,23 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     private S1 bufferSortie1;
     private S2 bufferSortie2;
 
-    public Machine(int tailleBuffer, int nbEntrees, int nbSorties) {
+    public Direction dir;
+
+    public Machine(int tailleBuffer, int nbEntrees, int nbSorties, Direction dir) {
         this.tailleBuffer = tailleBuffer;
         this.nbEntrees = nbEntrees;
         this.nbSorties = nbSorties;
+        this.dir = dir;
+    }
+
+    public Direction input_dir()
+    {
+        return dir;
     }
 
     /** Connecte le buffer d'entrée idBufferEntree (0 ou 1) de this au buffer de sortie idBufferSortieAmont (0 ou 1) de machineAmont. */
     public void addInput(int idBufferEntree, Machine<?, ?, ?, ?> machineAmont, int idBufferSortieAmont) {
+        assert dir == machineAmont.input_dir();
         if (idBufferEntree == 0) {
             amont1 = machineAmont;
             idBufferSortieAmont1 = idBufferSortieAmont;

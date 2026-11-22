@@ -4,8 +4,8 @@ import modele.item.Item;
 
 public class MachinePoubelle<T extends Item> extends Machine<T, Item, Item, Item> {
 
-    public MachinePoubelle(int tailleBuffer) {
-        super(tailleBuffer, 1, 0);
+    public MachinePoubelle(int tailleBuffer, Direction dir) {
+        super(tailleBuffer, 1, 0, dir);
     }
 
     @Override

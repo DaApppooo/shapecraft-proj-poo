@@ -15,6 +15,18 @@ public class ItemShape extends Item {
         }
     }
 
+    @Override
+    public String toString()
+    {
+        return "ItemShape(...)";
+    }
+
+    @Override
+    public ItemShape clone()
+    {
+        return new ItemShape(tabSubShapes.clone(), tabColors.clone());
+    }
+
     public Color[] getColors(Layer l) {
         switch(l) {
             case one : return new Color[] {tabColors[0], tabColors[1], tabColors[2], tabColors[3]};
@@ -22,6 +34,12 @@ public class ItemShape extends Item {
             default:
                 throw new IllegalStateException("Unexpected value: " + l);
         }
+    }
+
+    private ItemShape(SubShape[] tabSubShapes, Color[] tabColors)
+    {
+        this.tabSubShapes = tabSubShapes;
+        this.tabColors = tabColors;
     }
 
     /**;
@@ -78,16 +96,32 @@ public class ItemShape extends Item {
 
 
     }
-    public void stack(ItemShape ShapeSup) { // ShapeSup est empilé sur this
+    public void stack(ItemShape ShapeSup)
+    { // ShapeSup est empilé sur this
 
     }
 
-    public ItemShape Cut() { // this et l'objet retourné correpondent au deux sorties
-        return null;
+    public ItemShape cut()
+    { // this et l'objet retourné correpondent au deux sorties
+        var bufSubShapeRet = new SubShape[4];
+        var bufColorRet = new Color[4];
+        bufSubShapeRet[0] = tabSubShapes[0];
+        bufSubShapeRet[2] = tabSubShapes[2];
+        bufColorRet[0] =    tabColors[0];
+        bufColorRet[2] =    tabColors[2];
+        tabSubShapes[0] = null;
+        tabSubShapes[2] = null;
+        tabColors[0] = null;
+        tabColors[2] = null;
+        return new ItemShape(bufSubShapeRet, bufColorRet);
     }
 
-    public void Color(Color c) {
-
+    public void color(Color c)
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            tabColors[i] = tabColors[i].mix(c);
+        }
     }
 
 }

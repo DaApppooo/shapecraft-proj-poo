@@ -5,7 +5,7 @@ import modele.item.Item;
 public class MachineAffichage<T extends Item> extends Machine<T, Item, T, Item> {
 
     public MachineAffichage(int tailleBuffer) {
-        super(tailleBuffer, 1, 1);
+        super(tailleBuffer, 1, 1, Direction.North);
     }
 
     @Override

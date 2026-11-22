@@ -32,7 +32,9 @@ public class VueControleur extends JFrame implements Observer {
     private static final int pxBouton = 64; // taille des icônes des boutons
     // icones affichées dans la grille
     private Image icoRouge;
-    private Image icoTapisDroite;
+    private Image icoBeltStraight;
+    private Image icoBeltLeft;
+    private Image icoBeltRight;
     private Image icoPoubelle;
     private Image icoMine;
     private Image icoRotater;
@@ -64,7 +66,9 @@ public class VueControleur extends JFrame implements Observer {
     private void chargerLesIcones() {
 
         icoRouge = new ImageIcon("./data/sprites/colors/blue.png").getImage();
-        icoTapisDroite = new ImageIcon("./data/sprites/buildings/belt_top.png").getImage();
+        icoBeltStraight = new ImageIcon("./data/sprites/buildings/belt_top.png").getImage();
+        icoBeltLeft = new ImageIcon("./data/sprites/buildings/belt_left.png").getImage();
+        icoBeltRight = new ImageIcon("./data/sprites/buildings/belt_right.png").getImage();
 
         icoPoubelle = new ImageIcon("./data/sprites/buildings/trash.png").getImage();
         icoMine = new ImageIcon("./data/sprites/buildings/miner.png").getImage();
@@ -191,8 +195,24 @@ public class VueControleur extends JFrame implements Observer {
                 } else if (m instanceof MachinePoubelle) {
                     tabIP[x][y].setBackground(icoPoubelle);
                 } else if (m instanceof MachineProtoTapis) {
-                    tabIP[x][y].setBackground(icoTapisDroite);
-                    tabIP[x][y].setShape(((MachineProtoTapis) m).getSortie1());
+                    Image ico;
+                    var belt = (MachineProtoTapis)m;
+                    double rotation = belt.input.getAngle();
+                    if (belt.input != belt.dir)
+                    { // Curved belt
+                        if (belt.input.turnClockwise() == belt.dir)
+                            ico = icoBeltRight;
+                        else if (belt.input.turnAnticlockwise() == belt.dir)
+                            ico = icoBeltLeft;
+                        else
+                            throw new RuntimeException("A belt cannot do a 180 degree turn.");
+
+                    }
+                    else
+                        ico = icoBeltStraight;
+                    tabIP[x][y].setRotation(rotation);
+                    tabIP[x][y].setBackground(ico);
+                    tabIP[x][y].setShape(belt.getSortie1());
                 }
 
 

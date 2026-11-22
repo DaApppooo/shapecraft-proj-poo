@@ -14,7 +14,6 @@ public class Case {
     protected Machine<?, ?, ?, ?> machine;
     protected Item gisement; // certaines cases sont des gisements, pour placer des mines
 
-
     public void setMachine(Machine<?, ?, ?, ?> m) {
         machine = m;
     }
