@@ -33,6 +33,17 @@ public class Jeu extends Thread{
         return plateau;
     }
 
+    public Machine getSelectedMachine(){
+        try {
+            return selected_machine.getConstructor().newInstance();
+        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
+                | InvocationTargetException | NoSuchMethodException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     /** Appelée par le contrôleur lors d'un clic sur la case (x, y) de la grille */
     public void press(int x, int y) {
         System.out.println("clic case : " + x + ", " + y);

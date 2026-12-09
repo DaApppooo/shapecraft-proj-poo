@@ -210,7 +210,8 @@ public class VueControleur extends JFrame implements Observer {
                     && mouse_hover.x == x && mouse_hover.y == y)
                 {
                     System.out.println("hover");
-                    //jeu.selected_machine.draw();
+                    //tabIP[x][y].set transparency TODO
+                    jeu.getSelectedMachine().draw(this, tabIP[x][y]);
                 }
             }
         }
