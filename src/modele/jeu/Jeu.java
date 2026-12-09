@@ -8,7 +8,7 @@ import modele.item.ItemChaine;
 
 public class Jeu extends Thread{
     private Plateau plateau;
-    private Class<? extends Machine> selected_machine;
+    public Class<? extends Machine> selected_machine;
 
     public Jeu() {
         selected_machine = null;
@@ -33,6 +33,16 @@ public class Jeu extends Thread{
         return plateau;
     }
 
+    public Machine getSelectedMachine(){
+        try {
+            return selected_machine.getConstructor().newInstance();
+        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
+                | InvocationTargetException | NoSuchMethodException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        return null;
+    }
 
     /** Appelée par le contrôleur lors d'un clic sur la case (x, y) de la grille */
     public void press(int x, int y) {

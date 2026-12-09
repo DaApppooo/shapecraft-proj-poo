@@ -1,6 +1,10 @@
 package vuecontroleur;
 
-import java.awt.*;
+//import java.awt.*;
+import java.awt.Image;
+import java.awt.Dimension;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -10,13 +14,11 @@ import java.util.Observer;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicInternalFrameTitlePane;
 
-
 import modele.item.Item;
 import modele.item.ItemChaine;
 import modele.item.ItemShape;
 import modele.jeu.Jeu;
 import modele.plateau.*;
-
 
 /** Cette classe a deux fonctions :
  *  (1) Vue : proposer une représentation graphique de l'application (cases graphiques, etc.)
@@ -41,12 +43,13 @@ public class VueControleur extends JFrame implements Observer {
     public Image icoRotater;
     public Image icoGeneratrice;
 
+    private Point mouse_hover = null;
+
     private JComponent grilleIP;
 
     private boolean mousePressed = false; // permet de mémoriser l'état de la souris, à vous de voir si cela peut vous être utile
 
     private ImagePanel[][] tabIP; // cases graphique (au moment du rafraichissement, chaque case va être associée à une icône background et front, suivant ce qui est présent dans le modèle)
-
 
     public VueControleur(Jeu _jeu) {
         jeu = _jeu;
@@ -62,7 +65,6 @@ public class VueControleur extends JFrame implements Observer {
         mettreAJourAffichage();
 
     }
-
 
     private void chargerLesIcones() {
 
@@ -87,8 +89,6 @@ public class VueControleur extends JFrame implements Observer {
 
     }
 
-
-
     private void placerLesComposantsGraphiques() {
         setTitle("ShapeCraft");
         setResizable(true);
@@ -96,7 +96,6 @@ public class VueControleur extends JFrame implements Observer {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // permet de terminer l'application à la fermeture de la fenêtre
 
         grilleIP = new JPanel(new GridLayout(sizeY, sizeX)); // grilleJLabels va contenir les cases graphiques et les positionner sous la forme d'une grille
-
 
         tabIP = new ImagePanel[sizeX][sizeY];
 
@@ -117,6 +116,7 @@ public class VueControleur extends JFrame implements Observer {
 
                     @Override
                     public void mouseEntered(MouseEvent e) {
+                        mouse_hover = new Point (xx, yy);
                         if (mousePressed) {
                             jeu.slide(xx, yy);
                         }
@@ -134,7 +134,6 @@ public class VueControleur extends JFrame implements Observer {
 
                     }
                 });
-
 
                 grilleIP.add(iP);
             }
@@ -177,7 +176,6 @@ public class VueControleur extends JFrame implements Observer {
      */
     private void mettreAJourAffichage() {
 
-
         for (int x = 0; x < sizeX; x++) {
             for (int y = 0; y < sizeY; y++) {
 
@@ -198,22 +196,27 @@ public class VueControleur extends JFrame implements Observer {
                 } else if (c.getGisement() != null) {
                     tabIP[x][y].setShape((ItemShape)c.getGisement());
                 }
+
+                if (mouse_hover != null && jeu.selected_machine != null
+                    && mouse_hover.x == x && mouse_hover.y == y)
+                {
+                    System.out.println("hover");
+                    //tabIP[x][y].set transparency TODO
+                    jeu.getSelectedMachine().draw(this, tabIP[x][y]);
+                }
             }
         }
         grilleIP.repaint();
-
-
     }
 
     @Override
     public void update(Observable o, Object arg) {
 
         SwingUtilities.invokeLater(new Runnable() {
-                    @Override
-                    public void run() {
-                        mettreAJourAffichage();
-                    }
-                }); 
-
+            @Override
+            public void run() {
+                mettreAJourAffichage();
+            }
+        }); 
     }
 }

@@ -35,7 +35,7 @@ public class Plateau extends Observable implements Runnable {
     public Case getCase(Case source, Direction d) {
 
         Point p = map.get(source);
-        return caseALaPosition(new Point(p.x+d.dx, p.y+d.dy));
+        return caseALaPosition(new Point(p.offset(d)));
 
 
     }
