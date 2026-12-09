@@ -31,5 +31,4 @@ public class Case {
         plateau = _plateau;
         gisement = _gisement;
     }
-
 }

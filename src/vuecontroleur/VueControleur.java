@@ -1,6 +1,10 @@
 package vuecontroleur;
 
-import java.awt.*;
+//import java.awt.*;
+import java.awt.Image;
+import java.awt.Dimension;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
@@ -40,6 +44,8 @@ public class VueControleur extends JFrame implements Observer {
     public Image icoMine;
     public Image icoRotater;
     public Image icoGeneratrice;
+
+    private Point mouse_hover = null;
 
     private JComponent grilleIP;
 
@@ -117,6 +123,7 @@ public class VueControleur extends JFrame implements Observer {
 
                     @Override
                     public void mouseEntered(MouseEvent e) {
+                        mouse_hover = new Point (xx, yy);
                         if (mousePressed) {
                             jeu.slide(xx, yy);
                         }
@@ -197,6 +204,13 @@ public class VueControleur extends JFrame implements Observer {
                     m.draw(this, tabIP[x][y]);
                 } else if (c.getGisement() != null) {
                     tabIP[x][y].setShape((ItemShape)c.getGisement());
+                }
+
+                if (mouse_hover != null && jeu.selected_machine != null
+                    && mouse_hover.x == x && mouse_hover.y == y)
+                {
+                    System.out.println("hover");
+                    //jeu.selected_machine.draw();
                 }
             }
         }

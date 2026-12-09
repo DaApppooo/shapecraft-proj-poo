@@ -8,7 +8,7 @@ import modele.item.ItemChaine;
 
 public class Jeu extends Thread{
     private Plateau plateau;
-    private Class<? extends Machine> selected_machine;
+    public Class<? extends Machine> selected_machine;
 
     public Jeu() {
         selected_machine = null;
@@ -32,7 +32,6 @@ public class Jeu extends Thread{
     public Plateau getPlateau() {
         return plateau;
     }
-
 
     /** Appelée par le contrôleur lors d'un clic sur la case (x, y) de la grille */
     public void press(int x, int y) {
