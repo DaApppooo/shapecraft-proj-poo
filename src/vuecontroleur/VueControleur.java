@@ -212,7 +212,7 @@ public class VueControleur extends JFrame implements Observer {
                         ico = icoBeltStraight;
                     tabIP[x][y].setRotation(rotation);
                     tabIP[x][y].setBackground(ico);
-                    tabIP[x][y].setShape(belt.getSortie1());
+                    tabIP[x][y].setShape((ItemShape)belt.getSortie1());
                 }
 
 

@@ -9,9 +9,9 @@ public class Jeu extends Thread{
     public Jeu() {
         plateau = new Plateau();
 
-        MachineGeneratrice gen = new MachineGeneratrice(4);
+        MachineGeneratrice gen = new MachineGeneratrice(4, Direction.East, new ItemChaine("Hello world !"));
         MachineAffichage<ItemChaine> aff = new MachineAffichage<ItemChaine>(4);
-        MachinePoubelle<ItemChaine> poub = new MachinePoubelle<ItemChaine>(4);
+        MachinePoubelle<ItemChaine> poub = new MachinePoubelle<ItemChaine>(4, Direction.East);
 
         aff.addInput(0, gen, 0);
         poub.addInput(0, aff, 0);

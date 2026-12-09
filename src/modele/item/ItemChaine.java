@@ -12,4 +12,7 @@ public class ItemChaine extends Item {
     public String toString() {
         return valeur;
     }
+    
+    @Override
+    public ItemChaine clone() { return new ItemChaine(valeur); }
 }

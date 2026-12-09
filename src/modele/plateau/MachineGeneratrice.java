@@ -4,10 +4,15 @@ import modele.item.Item;
 import modele.item.ItemChaine;
 
 public class MachineGeneratrice extends Machine<Item, Item, Item, Item> {
-    Item gisement;
-
-    public MachineGeneratrice(int tailleBuffer, Direction dir) {
+    public Item gisement;
+    
+    public MachineGeneratrice(
+            int tailleBuffer,
+            Direction dir,
+            Item gisement
+    ) {
         super(tailleBuffer, 0, 1, dir);
+        this.gisement = gisement;
     }
 
     @Override

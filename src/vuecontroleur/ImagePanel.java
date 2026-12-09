@@ -88,7 +88,6 @@ public class ImagePanel extends JPanel
 
         if (shape != null)
         {
-
             // TODO autres layers
             SubShape[] tabS = shape.getSubShapes(ItemShape.Layer.one);
             modele.item.Color[] tabC = shape.getColors(ItemShape.Layer.one);
