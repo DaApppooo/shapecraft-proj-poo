@@ -14,13 +14,11 @@ import java.util.Observer;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicInternalFrameTitlePane;
 
-
 import modele.item.Item;
 import modele.item.ItemChaine;
 import modele.item.ItemShape;
 import modele.jeu.Jeu;
 import modele.plateau.*;
-
 
 /** Cette classe a deux fonctions :
  *  (1) Vue : proposer une représentation graphique de l'application (cases graphiques, etc.)
@@ -53,7 +51,6 @@ public class VueControleur extends JFrame implements Observer {
 
     private ImagePanel[][] tabIP; // cases graphique (au moment du rafraichissement, chaque case va être associée à une icône background et front, suivant ce qui est présent dans le modèle)
 
-
     public VueControleur(Jeu _jeu) {
         jeu = _jeu;
         plateau = jeu.getPlateau();
@@ -68,7 +65,6 @@ public class VueControleur extends JFrame implements Observer {
         mettreAJourAffichage();
 
     }
-
 
     private void chargerLesIcones() {
 
@@ -93,8 +89,6 @@ public class VueControleur extends JFrame implements Observer {
 
     }
 
-
-
     private void placerLesComposantsGraphiques() {
         setTitle("ShapeCraft");
         setResizable(true);
@@ -102,7 +96,6 @@ public class VueControleur extends JFrame implements Observer {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // permet de terminer l'application à la fermeture de la fenêtre
 
         grilleIP = new JPanel(new GridLayout(sizeY, sizeX)); // grilleJLabels va contenir les cases graphiques et les positionner sous la forme d'une grille
-
 
         tabIP = new ImagePanel[sizeX][sizeY];
 
@@ -141,7 +134,6 @@ public class VueControleur extends JFrame implements Observer {
 
                     }
                 });
-
 
                 grilleIP.add(iP);
             }
@@ -184,7 +176,6 @@ public class VueControleur extends JFrame implements Observer {
      */
     private void mettreAJourAffichage() {
 
-
         for (int x = 0; x < sizeX; x++) {
             for (int y = 0; y < sizeY; y++) {
 
@@ -216,19 +207,16 @@ public class VueControleur extends JFrame implements Observer {
             }
         }
         grilleIP.repaint();
-
-
     }
 
     @Override
     public void update(Observable o, Object arg) {
 
         SwingUtilities.invokeLater(new Runnable() {
-                    @Override
-                    public void run() {
-                        mettreAJourAffichage();
-                    }
-                }); 
-
+            @Override
+            public void run() {
+                mettreAJourAffichage();
+            }
+        }); 
     }
 }
