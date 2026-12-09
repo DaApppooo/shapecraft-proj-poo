@@ -33,9 +33,9 @@ public class VueControleur extends JFrame implements Observer {
     // icones affichées dans la grille
     // made public so that the machines have access to them
     public Image icoRouge;
-    public Image icoBeltStraight;
-    public Image icoBeltLeft;
-    public Image icoBeltRight;
+    public Image[] icosBeltStraight;
+    public Image[] icosBeltLeft;
+    public Image[] icosBeltRight;
     public Image icoPoubelle;
     public Image icoMine;
     public Image icoRotater;
@@ -67,9 +67,18 @@ public class VueControleur extends JFrame implements Observer {
     private void chargerLesIcones() {
 
         icoRouge = new ImageIcon("./data/sprites/colors/blue.png").getImage();
-        icoBeltStraight = new ImageIcon("./data/sprites/buildings/belt_top.png").getImage();
-        icoBeltLeft = new ImageIcon("./data/sprites/buildings/belt_left.png").getImage();
-        icoBeltRight = new ImageIcon("./data/sprites/buildings/belt_right.png").getImage();
+        //icoBeltStraight = new ImageIcon("./data/sprites/buildings/belt_top.png").getImage();
+        icosBeltStraight = new Image[14];
+        for (int i=0; i<14 ; i++)
+            icosBeltStraight[i] = new ImageIcon("./data/sprites/belt/built/forward_" + i + ".png").getImage();
+        
+        icosBeltLeft = new Image[14];
+        for (int i=0; i<14 ; i++)
+            icosBeltStraight[i] = new ImageIcon("./data/sprites/belt/built/left_" + i + ".png").getImage();
+
+        icosBeltRight = new Image[14];
+        for (int i=0; i<14 ; i++)
+            icosBeltStraight[i] = new ImageIcon("./data/sprites/belt/built/right_" + i + ".png").getImage();
 
         icoPoubelle = new ImageIcon("./data/sprites/buildings/trash.png").getImage();
         icoMine = new ImageIcon("./data/sprites/buildings/miner.png").getImage();

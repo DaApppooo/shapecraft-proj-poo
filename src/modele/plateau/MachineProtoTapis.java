@@ -42,14 +42,23 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
         if (belt.input != belt.dir)
         { // Curved belt
             if (belt.input.turnClockwise() == belt.dir)
-                ico = vc.icoBeltRight;
+            {
+                int image_index = (int)(System.currentTimeMillis()/1000)%(vc.icosBeltRight.length);
+                ico = vc.icosBeltRight[image_index];
+            }
             else if (belt.input.turnAnticlockwise() == belt.dir)
-                ico = vc.icoBeltLeft;
+            {
+                int image_index = (int)(System.currentTimeMillis()/1000)%(vc.icosBeltLeft.length);
+                ico = vc.icosBeltLeft[image_index];
+            }
             else
                 throw new RuntimeException("A belt cannot do a 180 degree turn.");
         }
         else
-            ico = vc.icoBeltStraight;
+        {
+            int image_index = (int)(System.currentTimeMillis()/1000)%(vc.icosBeltStraight.length);
+            ico = vc.icosBeltStraight[image_index];
+        }
         panel.setRotation(rotation);
         panel.setBackground(ico);
         panel.setShape((ItemShape)belt.getSortie1());
