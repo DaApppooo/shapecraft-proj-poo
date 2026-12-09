@@ -6,8 +6,8 @@ import vuecontroleur.VueControleur;
 
 public class MachinePoubelle<T extends Item> extends Machine<T, Item, Item, Item> {
 
-    public MachinePoubelle(int tailleBuffer, Direction dir) {
-        super(tailleBuffer, 1, 0, dir);
+    public MachinePoubelle() {
+        super(2, 1, 0, Direction.North);
     }
 
     @Override

@@ -18,6 +18,17 @@ public enum Direction {
     {
         return Direction.fromIndex((this.asIndex() + 3) % len());
     }
+    public Direction flip()
+    {
+        return switch (this)
+        {
+            case North -> South;
+            case South -> North;
+            case East ->  West;
+            case West ->  East;
+            default -> throw new RuntimeException("Invalid state for Direction.");
+        };
+    }
 
     static public int len() { return 4; }
     static Direction fromIndex(int index)

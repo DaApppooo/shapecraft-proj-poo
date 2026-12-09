@@ -57,6 +57,7 @@ public class Plateau extends Observable implements Runnable {
         grilleCases[x][y].setMachine(m);
         setChanged();
         notifyObservers();
+        m.setup(new Point(x, y), this);
     }
 
 
@@ -67,7 +68,7 @@ public class Plateau extends Observable implements Runnable {
         return p.x >= 0 && p.x < SIZE_X && p.y >= 0 && p.y < SIZE_Y;
     }
 
-    private Case caseALaPosition(Point p) {
+    public Case caseALaPosition(Point p) {
         Case retour = null;
 
         if (contenuDansGrille(p)) {
@@ -75,7 +76,6 @@ public class Plateau extends Observable implements Runnable {
         }
         return retour;
     }
-
 
     @Override
     public void run() {

@@ -9,4 +9,9 @@ public class Point {
         this.y = y;
     }
 
+    public Point offset(Direction dir)
+    {
+        return new Point(x + dir.dx, y + dir.dy);
+    }
+
 }

@@ -6,10 +6,9 @@ import vuecontroleur.VueControleur;
 
 public class MachineAffichage<T extends Item> extends Machine<T, Item, T, Item> {
 
-    public MachineAffichage(int tailleBuffer) {
-        super(tailleBuffer, 1, 1, Direction.North);
+    public MachineAffichage() {
+        super(1, 1, 1, Direction.North);
     }
-
     
     @Override
     protected void traiter(T entree1, Item entree2) {

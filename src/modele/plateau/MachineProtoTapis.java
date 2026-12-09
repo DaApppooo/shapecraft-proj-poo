@@ -16,10 +16,9 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
     public Direction input; // Can be different from this.dir
                             // if curved.
 
-    public MachineProtoTapis(ItemShape item, Direction input, Direction output) {
-        super(2, 0, 1, output);
-        this.input = input;
-        sortie1(item);
+    public MachineProtoTapis() {
+        super(2, 0, 1, Direction.North);
+        this.input = Direction.North;
     }
 
     @Override

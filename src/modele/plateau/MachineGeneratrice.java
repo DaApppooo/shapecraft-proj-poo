@@ -8,17 +8,14 @@ import vuecontroleur.VueControleur;
 public class MachineGeneratrice extends Machine<Item, Item, Item, Item> {
     public Item gisement;
     
-    public MachineGeneratrice(
-            int tailleBuffer,
-            Direction dir,
-            Item gisement
-    ) {
-        super(tailleBuffer, 0, 1, dir);
-        this.gisement = gisement;
+    public MachineGeneratrice() {
+        super(2, 0, 1, Direction.North);
     }
 
     @Override
     protected void traiter(Item entree1, Item entree2) {
+        if (gisement == null)
+            return;
         System.out.println("Génération d'un " + gisement.toString());
         sortie1(gisement.clone());
     }

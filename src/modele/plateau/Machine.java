@@ -7,6 +7,7 @@ import vuecontroleur.VueControleur;
 import javax.swing.text.Position;
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.function.Function;
 
 /**
  * Une machine universelle, paramétrée par les types d'Item qu'elle
@@ -57,6 +58,31 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
         this.nbEntrees = nbEntrees;
         this.nbSorties = nbSorties;
         this.dir = dir;
+    }
+
+    public void setup(Point p, Plateau plateau)
+    {
+        var case_ = plateau.caseALaPosition(p.offset(dir.flip()));
+        if (case_ == null)
+            return;
+        var machine = case_.machine;
+        if (machine == null)
+            return;
+        // For now we only manage 1 input and 1 output so we'll just use
+        // index 0 for input and output without thinking.
+        machine.addInput(0, this, 0);
+        System.out.println("Connected !");
+
+        // Check if self should connect with next
+        case_ = plateau.caseALaPosition(p.offset(dir));
+        if (case_ == null)
+            return;
+        machine = case_.machine;
+        if (machine == null)
+            return;
+        // For now we only manage 1 input and 1 output so we'll just use
+        // index 0 for input and output without thinking.
+        this.addInput(0, machine, 0);
     }
 
     public Direction input_dir()

@@ -15,9 +15,9 @@ public class Jeu extends Thread{
 
         plateau = new Plateau();
 
-        MachineGeneratrice gen = new MachineGeneratrice(4, Direction.East, new ItemChaine("Hello world !"));
-        MachineProtoTapis aff = new MachineProtoTapis(null, Direction.East, Direction.East);
-        MachinePoubelle<ItemChaine> poub = new MachinePoubelle<ItemChaine>(4, Direction.East);
+        var gen = new MachineGeneratrice();
+        var aff = new MachineProtoTapis();
+        var poub = new MachinePoubelle<ItemChaine>();
 
         aff.addInput(0, gen, 0);
         poub.addInput(0, aff, 0);
@@ -46,6 +46,8 @@ public class Jeu extends Thread{
                 // TODO Auto-generated catch block
                 e.printStackTrace();
             }
+            var p = new Point(x, y);
+            plateau.caseALaPosition(p).getMachine().setup(p, plateau);
         }
     }
 
@@ -59,7 +61,6 @@ public class Jeu extends Thread{
         System.out.println("machine choisie : " + classeMachine.getSimpleName());
         selected_machine = classeMachine;
     }
-
 
     public void run() {
         jouerPartie();
