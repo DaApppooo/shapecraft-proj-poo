@@ -70,7 +70,7 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
             return;
         // For now we only manage 1 input and 1 output so we'll just use
         // index 0 for input and output without thinking.
-        machine.addInput(0, this, 0);
+        this.addInput(0, machine, 0);
         System.out.println("Connected !");
 
         // Check if self should connect with next
@@ -82,7 +82,7 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
             return;
         // For now we only manage 1 input and 1 output so we'll just use
         // index 0 for input and output without thinking.
-        this.addInput(0, machine, 0);
+        machine.addInput(0, this, 0);
     }
 
     public Direction input_dir()
@@ -93,6 +93,7 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     /** Connecte le buffer d'entrée idBufferEntree (0 ou 1) de this au buffer de sortie idBufferSortieAmont (0 ou 1) de machineAmont. */
     public void addInput(int idBufferEntree, Machine<?, ?, ?, ?> machineAmont, int idBufferSortieAmont) {
         assert dir == machineAmont.input_dir();
+        System.out.println(String.format("%s -> %s", machineAmont.getClass().getName(), getClass().getName()));
         if (idBufferEntree == 0) {
             amont1 = machineAmont;
             idBufferSortieAmont1 = idBufferSortieAmont;
@@ -159,22 +160,13 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
         return new Machine[]{amont1, amont2};
     }
     public void executer() {
-        for (int i = 0; i < nbEntrees; i++)
+        if (nbEntrees > 0)
         {
-            Item inp = amonts()[i].retirerSortie(idBufferSorties()[i]);
-            if (bufferEntree1.size() < tailleBuffer && Machine.<E1, Item>canCast(inp))
-            {
-                bufferEntree1.add((E1)inp);
-            }
-            else if (bufferEntree2.size() < tailleBuffer && Machine.<E1, Item>canCast(inp))
-            {
-                bufferEntree2.add((E2)inp);
-            }
-            else
-            {
-                throw new RuntimeException("Type mismatch when treating machine inputs.");
-            }
+            bufferEntree1.add((E1)amont1.bufferSortie1);
         }
+        if (nbEntrees > 1 && amont2.bufferSortie != null)
+            bufferEntree2.add((E1)amont2.bufferSortie1);
+        
         if (nbSorties > 0 && bufferSortie1 != null)
             return;
         if (nbSorties > 1 && bufferSortie2 != null)

@@ -49,7 +49,7 @@ public class Plateau extends Observable implements Runnable {
             }
         }
         
-        grilleCases[0][0].gisement = new ItemShape("CrCrCrCr");
+        grilleCases[12][12].gisement = new ItemShape("CrCrCrCr");
     }
 
     public void setMachine(int x, int y, Machine<?, ?, ?, ?> m) {

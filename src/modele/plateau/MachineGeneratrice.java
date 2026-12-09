@@ -1,7 +1,6 @@
 package modele.plateau;
 
 import modele.item.Item;
-import modele.item.ItemChaine;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
@@ -10,6 +9,18 @@ public class MachineGeneratrice extends Machine<Item, Item, Item, Item> {
     
     public MachineGeneratrice() {
         super(2, 0, 1, Direction.North);
+    }
+
+    @Override
+    public void setup(Point p, Plateau plat)
+    {
+        super.setup(p, plat);
+        var case_ = plat.caseALaPosition(p);
+        if (case_.gisement != null)
+        {
+            gisement = case_.gisement;
+            System.out.println(String.format("MachineGen posee sur %s", gisement.toString()));
+        }
     }
 
     @Override

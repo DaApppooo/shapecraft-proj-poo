@@ -17,7 +17,7 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
                             // if curved.
 
     public MachineProtoTapis() {
-        super(2, 0, 1, Direction.North);
+        super(2, 1, 1, Direction.North);
         this.input = Direction.North;
     }
 
@@ -29,6 +29,8 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
 
     @Override
     protected void traiter(Item entree1, Item entree2) {
+        if (entree1 != null)
+            System.out.println("Tapis %s".formatted(entree1.toString()));
         sortie1(entree1);
         sortie2(entree2);
     }

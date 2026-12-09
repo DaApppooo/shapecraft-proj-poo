@@ -74,11 +74,11 @@ public class VueControleur extends JFrame implements Observer {
         
         icosBeltLeft = new Image[14];
         for (int i=0; i<14 ; i++)
-            icosBeltStraight[i] = new ImageIcon("./data/sprites/belt/built/left_" + i + ".png").getImage();
+            icosBeltLeft[i] = new ImageIcon("./data/sprites/belt/built/left_" + i + ".png").getImage();
 
         icosBeltRight = new Image[14];
         for (int i=0; i<14 ; i++)
-            icosBeltStraight[i] = new ImageIcon("./data/sprites/belt/built/right_" + i + ".png").getImage();
+            icosBeltRight[i] = new ImageIcon("./data/sprites/belt/built/right_" + i + ".png").getImage();
 
         icoPoubelle = new ImageIcon("./data/sprites/buildings/trash.png").getImage();
         icoMine = new ImageIcon("./data/sprites/buildings/miner.png").getImage();
@@ -144,7 +144,7 @@ public class VueControleur extends JFrame implements Observer {
         // panneau de droite : un bouton par machine disponible
         JPanel panneauMachines = new JPanel(new GridLayout(3, 1));
         panneauMachines.add(creerBouton(icoGeneratrice, null, MachineGeneratrice.class));
-        panneauMachines.add(creerBouton(null, "abc", MachineAffichage.class));
+        panneauMachines.add(creerBouton(icosBeltStraight[0], null, MachineProtoTapis.class));
         panneauMachines.add(creerBouton(icoPoubelle, null, MachinePoubelle.class));
 
         JPanel panneauDroite = new JPanel(new BorderLayout());
