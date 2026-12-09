@@ -9,9 +9,11 @@ import modele.item.ItemChaine;
 public class Jeu extends Thread{
     private Plateau plateau;
     public Class<? extends Machine> selected_machine;
+    public Direction selected_orient;
 
     public Jeu() {
         selected_machine = null;
+        selected_orient = Direction.North;
 
         plateau = new Plateau();
 
@@ -33,9 +35,11 @@ public class Jeu extends Thread{
         return plateau;
     }
 
-    public Machine getSelectedMachine(){
+    public Machine<?, ?, ?, ?> getSelectedMachine(){
         try {
-            return selected_machine.getConstructor().newInstance();
+            var machine = selected_machine.getConstructor().newInstance();
+            machine.dir = selected_orient;
+            return machine;
         } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                 | InvocationTargetException | NoSuchMethodException e) {
             // TODO Auto-generated catch block
@@ -46,7 +50,6 @@ public class Jeu extends Thread{
 
     /** Appelée par le contrôleur lors d'un clic sur la case (x, y) de la grille */
     public void press(int x, int y) {
-        System.out.println("clic case : " + x + ", " + y);
         if (selected_machine != null)
         {
             try {

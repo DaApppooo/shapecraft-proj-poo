@@ -63,6 +63,10 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
         }
         panel.setRotation(rotation);
         panel.setBackground(ico);
+        // var progress = 0.5f - (System.currentTimeMillis()/1000.0f)%1.f;
+        // System.out.println("Progress: %f".formatted(progress));
+        // panel.setOffset(dir.dx - progress * dir.dx, dir.dy - progress * dir.dy);
         panel.setShape((ItemShape)belt.getSortie1());
+        panel.update(panel.getGraphics());
     }
 }

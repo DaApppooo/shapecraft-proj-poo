@@ -13,10 +13,19 @@ public class ImagePanel extends JPanel
     private String texte;
     private ItemShape shape;
     private double angle;
+    private float xoffset;
+    private float yoffset;
 
     public void setBackground(Image _imgBackground)
     {
         imgBackground = _imgBackground;
+    }
+
+    // x and y are ratios over this panel
+    public void setOffset(float x, float y)
+    {
+        xoffset = x;
+        yoffset = y;
     }
 
     public void setFront(Image _imgFront)
@@ -61,18 +70,20 @@ public class ImagePanel extends JPanel
 
         // cadre
         g.drawRoundRect(bordure, bordure, widthBack, heigthBack, bordure, bordure);
-        
-//        g.rotate(angle);
+
+        g.rotate(angle, getWidth()/2.0, getHeight()/2.0);
         if (imgBackground != null)
         {
             g.drawImage(imgBackground, xBack, yBack, widthBack, heigthBack, this);
         }
 
+        g.translate(xoffset * getWidth(), yoffset * getHeight());
+
         if (imgFront != null)
         {
             g.drawImage(imgFront, xFront, yFront, widthFront, heigthFront, this);
         }
-//        g.rotate(-angle);
+        g.rotate(-angle, getWidth()/2.0, getHeight()/2.0);
 
         if (texte != null)
         {

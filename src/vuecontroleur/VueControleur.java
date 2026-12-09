@@ -7,6 +7,8 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Observable;
@@ -89,6 +91,26 @@ public class VueControleur extends JFrame implements Observer {
 
     }
 
+    private void setKeyBindings()
+    {
+        ActionMap actionMap = grilleIP.getActionMap();
+        int condition = JComponent.WHEN_IN_FOCUSED_WINDOW;
+        InputMap inputMap = grilleIP.getInputMap(condition );
+
+        String key_rotate = "VK_R";
+        inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_R, 0), key_rotate);
+
+        actionMap.put(key_rotate, new AbstractAction(key_rotate) {
+            @Override
+            public void actionPerformed(ActionEvent actionEvt)
+            {
+                jeu.selected_orient = jeu.selected_orient.turnClockwise();
+                
+                System.out.println("New rotation: %s".formatted(jeu.selected_orient.toString()));
+            }
+        });
+    }
+
     private void placerLesComposantsGraphiques() {
         setTitle("ShapeCraft");
         setResizable(true);
@@ -96,8 +118,33 @@ public class VueControleur extends JFrame implements Observer {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // permet de terminer l'application à la fermeture de la fenêtre
 
         grilleIP = new JPanel(new GridLayout(sizeY, sizeX)); // grilleJLabels va contenir les cases graphiques et les positionner sous la forme d'une grille
+        setKeyBindings();
 
         tabIP = new ImagePanel[sizeX][sizeY];
+
+        addKeyListener(new KeyListener() {
+            @Override
+            public void keyPressed(KeyEvent e)
+            {
+                if (e.getKeyChar() == 'r')
+                {
+                    jeu.selected_orient = jeu.selected_orient.turnClockwise();
+                    update(getGraphics());
+                }
+            }
+
+            @Override
+            public void keyTyped(KeyEvent e)
+            {
+            
+            }
+
+            @Override
+            public void keyReleased(KeyEvent e)
+            {
+            
+            }
+        });
 
         for (int y = 0; y < sizeY; y++) {
             for (int x = 0; x < sizeX; x++) {
@@ -117,7 +164,9 @@ public class VueControleur extends JFrame implements Observer {
                     @Override
                     public void mouseEntered(MouseEvent e) {
                         mouse_hover = new Point (xx, yy);
-                        if (mousePressed) {
+                        update(plateau, iP);
+                        if (mousePressed)
+                        {
                             jeu.slide(xx, yy);
                         }
                     }
@@ -200,7 +249,6 @@ public class VueControleur extends JFrame implements Observer {
                 if (mouse_hover != null && jeu.selected_machine != null
                     && mouse_hover.x == x && mouse_hover.y == y)
                 {
-                    System.out.println("hover");
                     //tabIP[x][y].set transparency TODO
                     jeu.getSelectedMachine().draw(this, tabIP[x][y]);
                 }

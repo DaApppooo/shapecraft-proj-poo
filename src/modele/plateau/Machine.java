@@ -162,10 +162,12 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     public void executer() {
         if (nbEntrees > 0)
         {
-            bufferEntree1.add((E1)amont1.bufferSortie1);
+            bufferEntree1.add((E1)amont1.retirerSortie(idBufferSortieAmont1));
         }
-        if (nbEntrees > 1 && amont2.bufferSortie != null)
-            bufferEntree2.add((E1)amont2.bufferSortie1);
+        if (nbEntrees > 1)
+        {
+            bufferEntree2.add((E2)amont2.retirerSortie(idBufferSortieAmont2));
+        }
         
         if (nbSorties > 0 && bufferSortie1 != null)
             return;
