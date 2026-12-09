@@ -24,8 +24,12 @@ public class Case {
     public Item getGisement() { return gisement; }
 
     public Case(Plateau _plateau) {
-
         plateau = _plateau;
+    }
+
+    public Case(Plateau _plateau, Item _gisement) {
+        plateau = _plateau;
+        gisement = _gisement;
     }
 
 }
