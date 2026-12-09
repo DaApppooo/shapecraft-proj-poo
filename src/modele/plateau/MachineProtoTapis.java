@@ -1,7 +1,11 @@
 package modele.plateau;
 
+import java.awt.Image;
+
 import modele.item.Item;
 import modele.item.ItemShape;
+import vuecontroleur.ImagePanel;
+import vuecontroleur.VueControleur;
 
 /**
  * Prototype de tapis : ne fait rien, présente simplement en sortie
@@ -13,7 +17,7 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
                             // if curved.
 
     public MachineProtoTapis(ItemShape item, Direction input, Direction output) {
-        super(1, 0, 1, output);
+        super(2, 0, 1, output);
         this.input = input;
         sortie1(item);
     }
@@ -27,5 +31,28 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
     @Override
     protected void traiter(Item entree1, Item entree2) {
         sortie1(entree1);
+        sortie2(entree2);
+    }
+
+    @Override
+    public void draw(VueControleur vc, ImagePanel panel)
+    {
+        Image ico;
+        var belt = this;
+        double rotation = belt.input.getAngle();
+        if (belt.input != belt.dir)
+        { // Curved belt
+            if (belt.input.turnClockwise() == belt.dir)
+                ico = vc.icoBeltRight;
+            else if (belt.input.turnAnticlockwise() == belt.dir)
+                ico = vc.icoBeltLeft;
+            else
+                throw new RuntimeException("A belt cannot do a 180 degree turn.");
+        }
+        else
+            ico = vc.icoBeltStraight;
+        panel.setRotation(rotation);
+        panel.setBackground(ico);
+        panel.setShape((ItemShape)belt.getSortie1());
     }
 }

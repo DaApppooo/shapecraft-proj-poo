@@ -31,14 +31,15 @@ public class VueControleur extends JFrame implements Observer {
     private static final int pxCase = 82; // nombre de pixel par case
     private static final int pxBouton = 64; // taille des icônes des boutons
     // icones affichées dans la grille
-    private Image icoRouge;
-    private Image icoBeltStraight;
-    private Image icoBeltLeft;
-    private Image icoBeltRight;
-    private Image icoPoubelle;
-    private Image icoMine;
-    private Image icoRotater;
-    private Image icoGeneratrice;
+    // made public so that the machines have access to them
+    public Image icoRouge;
+    public Image icoBeltStraight;
+    public Image icoBeltLeft;
+    public Image icoBeltRight;
+    public Image icoPoubelle;
+    public Image icoMine;
+    public Image icoRotater;
+    public Image icoGeneratrice;
 
     private JComponent grilleIP;
 
@@ -183,39 +184,11 @@ public class VueControleur extends JFrame implements Observer {
 
                 Machine<?, ?, ?, ?> m = c.getMachine();
 
-                if (m instanceof MachineAffichage) {
-                    Item resultat = ((MachineAffichage<?>) m).getSortie1();
-                    if (resultat != null) {
-                        tabIP[x][y].setTexte(resultat.toString());
-                    } else {
-                        tabIP[x][y].setTexte("");
-                    }
-                } else if (m instanceof MachineGeneratrice) {
-                    tabIP[x][y].setBackground(icoGeneratrice);
-                } else if (m instanceof MachinePoubelle) {
-                    tabIP[x][y].setBackground(icoPoubelle);
-                } else if (m instanceof MachineProtoTapis) {
-                    Image ico;
-                    var belt = (MachineProtoTapis)m;
-                    double rotation = belt.input.getAngle();
-                    if (belt.input != belt.dir)
-                    { // Curved belt
-                        if (belt.input.turnClockwise() == belt.dir)
-                            ico = icoBeltRight;
-                        else if (belt.input.turnAnticlockwise() == belt.dir)
-                            ico = icoBeltLeft;
-                        else
-                            throw new RuntimeException("A belt cannot do a 180 degree turn.");
-
-                    }
-                    else
-                        ico = icoBeltStraight;
-                    tabIP[x][y].setRotation(rotation);
-                    tabIP[x][y].setBackground(ico);
-                    tabIP[x][y].setShape((ItemShape)belt.getSortie1());
+                if (m != null) {
+                    m.draw(this, tabIP[x][y]);
+                } else if (c.getGisement() != null) {
+                    tabIP[x][y].setShape((ItemShape)c.getGisement());
                 }
-
-
             }
         }
         grilleIP.repaint();

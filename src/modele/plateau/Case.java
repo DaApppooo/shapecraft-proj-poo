@@ -21,6 +21,7 @@ public class Case {
     public Machine<?, ?, ?, ?> getMachine() {
         return machine;
     }
+    public Item getGisement() { return gisement; }
 
     public Case(Plateau _plateau) {
 

@@ -61,9 +61,8 @@ public class ImagePanel extends JPanel
 
         // cadre
         g.drawRoundRect(bordure, bordure, widthBack, heigthBack, bordure, bordure);
-
-
-        g.rotate(angle);
+        
+//        g.rotate(angle);
         if (imgBackground != null)
         {
             g.drawImage(imgBackground, xBack, yBack, widthBack, heigthBack, this);
@@ -73,7 +72,7 @@ public class ImagePanel extends JPanel
         {
             g.drawImage(imgFront, xFront, yFront, widthFront, heigthFront, this);
         }
-        g.rotate(-angle);
+//        g.rotate(-angle);
 
         if (texte != null)
         {

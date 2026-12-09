@@ -1,6 +1,8 @@
 package modele.plateau;
 
 import modele.item.Item;
+import vuecontroleur.ImagePanel;
+import vuecontroleur.VueControleur;
 
 import javax.swing.text.Position;
 import java.util.LinkedList;
@@ -108,7 +110,8 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     }
 
     protected abstract void traiter(E1 entree1, E2 entree2);
-
+    public abstract void draw(VueControleur vc, ImagePanel panel);
+    
     public static <A, B> boolean canCast(B obj)
     {
         try
@@ -154,4 +157,6 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
         E2 e2 = bufferEntree2.poll();
         traiter(e1, e2);
     }
+    
+    
 }

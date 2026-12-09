@@ -3,7 +3,7 @@ package modele.item;
 public class ItemColor extends Item {
     Color color;
     
-    ItemColor(Color c)
+    public ItemColor(Color c)
     {
         color = c;
     }

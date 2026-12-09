@@ -7,6 +7,10 @@ package modele.plateau;
 
 
 
+import modele.item.Color;
+import modele.item.ItemColor;
+import modele.item.ItemShape;
+
 import java.util.HashMap;
 import java.util.Observable;
 
@@ -43,8 +47,9 @@ public class Plateau extends Observable implements Runnable {
                 grilleCases[x][y] = new Case(this);
                 map.put(grilleCases[x][y], new Point(x, y));
             }
-
         }
+        
+        grilleCases[0][0].gisement = new ItemShape("CrCrCrCr");
 
     }
 
