@@ -1,6 +1,9 @@
 package modele.jeu;
 
 import modele.plateau.*;
+
+import java.lang.reflect.InvocationTargetException;
+
 import modele.item.ItemChaine;
 
 public class Jeu extends Thread{
@@ -36,7 +39,13 @@ public class Jeu extends Thread{
         System.out.println("clic case : " + x + ", " + y);
         if (selected_machine != null)
         {
-            plateau.setMachine(x, y, selected_machine.getConstructor().newInstance());
+            try {
+                plateau.setMachine(x, y, selected_machine.getConstructor().newInstance());
+            } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
+                    | InvocationTargetException | NoSuchMethodException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
         }
     }
 
