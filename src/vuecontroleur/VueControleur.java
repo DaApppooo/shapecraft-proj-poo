@@ -44,6 +44,7 @@ public class VueControleur extends JFrame implements Observer {
     public Image icoMine;
     public Image icoRotater;
     public Image icoGeneratrice;
+    public Image icoStack;
 
     private Point mouse_hover = null;
 
@@ -88,14 +89,14 @@ public class VueControleur extends JFrame implements Observer {
         icoMine = new ImageIcon("./data/sprites/buildings/miner.png").getImage();
         icoRotater = new ImageIcon("./data/sprites/buildings/rotater.png").getImage();
         icoGeneratrice = new ImageIcon("./data/sprites/buildings/item_producer.png").getImage();
-
+        icoStack = new ImageIcon("./data/sprites/buildings/stacker.png").getImage();
     }
 
     private void setKeyBindings()
     {
         ActionMap actionMap = grilleIP.getActionMap();
         int condition = JComponent.WHEN_IN_FOCUSED_WINDOW;
-        InputMap inputMap = grilleIP.getInputMap(condition );
+        InputMap inputMap = grilleIP.getInputMap(condition);
 
         String key_rotate = "VK_R";
         inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_R, 0), key_rotate);
@@ -104,9 +105,9 @@ public class VueControleur extends JFrame implements Observer {
             @Override
             public void actionPerformed(ActionEvent actionEvt)
             {
-                jeu.selected_orient = jeu.selected_orient.turnClockwise();
+                jeu.selected_machine.set_global_orient(jeu.selected_machine.dir.turnClockwise());
                 
-                System.out.println("New rotation: %s".formatted(jeu.selected_orient.toString()));
+                System.out.println("New rotation: %s".formatted(jeu.selected_machine.dir.toString()));
             }
         });
     }
@@ -191,9 +192,12 @@ public class VueControleur extends JFrame implements Observer {
 
         // panneau de droite : un bouton par machine disponible
         JPanel panneauMachines = new JPanel(new GridLayout(3, 1));
-        panneauMachines.add(creerBouton(icoGeneratrice, null, MachineGeneratrice.class));
-        panneauMachines.add(creerBouton(icosBeltStraight[0], null, MachineProtoTapis.class));
-        panneauMachines.add(creerBouton(icoPoubelle, null, MachinePoubelle.class));
+        panneauMachines.add(creerBouton(icoGeneratrice, null, new MachineGeneratrice()));
+        panneauMachines.add(creerBouton(icosBeltStraight[0], null, new MachineProtoTapis()));
+        panneauMachines.add(creerBouton(icosBeltRight[0], null, MachineProtoTapis.new_turn_right()));
+        panneauMachines.add(creerBouton(icosBeltLeft[0], null, MachineProtoTapis.new_turn_left()));
+        panneauMachines.add(creerBouton(icoPoubelle, null, new MachinePoubelle()));
+        panneauMachines.add(creerBouton(icoStack, null, new MachineStack()));
 
         JPanel panneauDroite = new JPanel(new BorderLayout());
         panneauDroite.add(panneauMachines, BorderLayout.NORTH);
@@ -203,7 +207,7 @@ public class VueControleur extends JFrame implements Observer {
     /**
      * Crée un bouton (icône ou texte) qui transmet au modèle la classe de machine choisie
      */
-    private JButton creerBouton(Image ico, String texte, final Class<? extends Machine> classeMachine) {
+    private JButton creerBouton(Image ico, String texte, final Machine<?, ?, ?, ?> classeMachine) {
         JButton bouton = new JButton(texte);
         if (ico != null) {
             bouton.setIcon(new ImageIcon(ico.getScaledInstance(pxBouton, pxBouton, Image.SCALE_SMOOTH)));
@@ -242,6 +246,8 @@ public class VueControleur extends JFrame implements Observer {
 
                 if (m != null) {
                     m.draw(this, tabIP[x][y]);
+                    tabIP[x][y].setSize(m.draw_size());
+                    tabIP[x][y].setSubPos(m.draw_sub_pos());
                 } else if (c.getGisement() != null) {
                     tabIP[x][y].setShape((ItemShape)c.getGisement());
                 }

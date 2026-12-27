@@ -35,8 +35,7 @@ import java.util.function.Function;
  * à toutes les machines.
  */
 public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item, S2 extends Item> {
-
-    private final int tailleBuffer;
+    protected final int tailleBuffer;
     private final int nbEntrees;
     private final int nbSorties;
 
@@ -46,11 +45,12 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     private int idBufferSortieAmont2;
 
     private final Queue<E1> bufferEntree1 = new LinkedList<>();
-    private final Queue<E2> bufferEntree2 = new LinkedList<>();
+    protected final Queue<E2> bufferEntree2 = new LinkedList<>();
 
     private S1 bufferSortie1;
     private S2 bufferSortie2;
 
+    public Point pos;
     public Direction dir;
 
     public Machine(int tailleBuffer, int nbEntrees, int nbSorties, Direction dir) {
@@ -60,18 +60,24 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
         this.dir = dir;
     }
 
+    abstract public Machine<E1, E2, S1, S2> reset_clone();
+
     public void setup(Point p, Plateau plateau)
     {
-        var case_ = plateau.caseALaPosition(p.offset(dir.flip()));
-        if (case_ == null)
-            return;
-        var machine = case_.machine;
-        if (machine == null)
-            return;
-        // For now we only manage 1 input and 1 output so we'll just use
-        // index 0 for input and output without thinking.
-        this.addInput(0, machine, 0);
-        System.out.println("Connected !");
+        Case case_;
+        Machine<?, ?, ?, ?> machine;
+        do
+        {
+            case_ = plateau.caseALaPosition(p.offset(dir.flip()));
+            if (case_ == null)
+                break;
+            machine = case_.machine;
+            if (machine == null)
+                break;
+            // For now we only manage 1 input and 1 output so we'll just use
+            // index 0 for input and output without thinking.
+            this.addInput(0, machine, 0);
+        } while (false);
 
         // Check if self should connect with next
         case_ = plateau.caseALaPosition(p.offset(dir));
@@ -88,6 +94,14 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     public Direction input_dir()
     {
         return dir;
+    }
+
+    // Used to turn the whole machine.
+    // If an additional element of orientation exists (ex: belts)
+    // this method must be overriden.
+    public void set_global_orient(Direction d)
+    {
+        dir = d;
     }
 
     /** Connecte le buffer d'entrée idBufferEntree (0 ou 1) de this au buffer de sortie idBufferSortieAmont (0 ou 1) de machineAmont. */
@@ -160,11 +174,11 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
         return new Machine[]{amont1, amont2};
     }
     public void executer() {
-        if (nbEntrees > 0)
+        if (nbEntrees > 0 && amont1 != null)
         {
             bufferEntree1.add((E1)amont1.retirerSortie(idBufferSortieAmont1));
         }
-        if (nbEntrees > 1)
+        if (nbEntrees > 1 && amont2 != null)
         {
             bufferEntree2.add((E2)amont2.retirerSortie(idBufferSortieAmont2));
         }
@@ -178,5 +192,18 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
         traiter(e1, e2);
     }
     
-    
+    // Returns the size (w, h) without rotation (the unit is 'grid cells')
+    public Point draw_size()
+    {
+        return new Point(1, 1);
+    }
+    public Point draw_sub_pos()
+    {
+        return new Point(0, 0);
+    }
+
+    // Called when replaced by another machine or removed from the map.
+    // Mostly used to manage partial machines.
+    public void remove(Plateau p)
+    { }
 }

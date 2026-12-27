@@ -11,6 +11,14 @@ public class MachinePoubelle<T extends Item> extends Machine<T, Item, Item, Item
     }
 
     @Override
+    public MachinePoubelle<T> reset_clone()
+    {
+        var res = new MachinePoubelle<T>();
+        res.dir = dir;
+        return res;
+    }
+
+    @Override
     protected void traiter(T entree1, Item entree2) {
         if (entree1 == null)
             return;

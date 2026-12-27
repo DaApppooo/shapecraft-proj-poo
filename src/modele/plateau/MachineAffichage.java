@@ -9,6 +9,14 @@ public class MachineAffichage<T extends Item> extends Machine<T, Item, T, Item> 
     public MachineAffichage() {
         super(1, 1, 1, Direction.North);
     }
+
+    @Override
+    public MachineAffichage<T> reset_clone()
+    {
+        var res = new MachineAffichage<T>();
+        res.dir = dir;
+        return res;
+    }
     
     @Override
     protected void traiter(T entree1, Item entree2) {

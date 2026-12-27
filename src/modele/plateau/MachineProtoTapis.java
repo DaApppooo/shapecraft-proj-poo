@@ -21,10 +21,71 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
         this.input = Direction.North;
     }
 
+    public static MachineProtoTapis new_turn_left()
+    {
+        var res = new MachineProtoTapis();
+        res.dir = Direction.West;
+        return res;
+    }
+
+    public static MachineProtoTapis new_turn_right()
+    {
+        var res = new MachineProtoTapis();
+        res.dir = Direction.East;
+        return res;
+    }
+
+    @Override
+    public void setup(Point p, Plateau plateau)
+    {
+        Case case_;
+        Machine<?, ?, ?, ?> machine;
+        do
+        {
+            case_ = plateau.caseALaPosition(p.offset(input.flip()));
+            if (case_ == null)
+                break;
+            machine = case_.machine;
+            if (machine == null)
+                break;
+            // For now we only manage 1 input and 1 output so we'll just use
+            // index 0 for input and output without thinking.
+            this.addInput(0, machine, 0);
+        } while (false);
+
+        // Check if self should connect with next
+        case_ = plateau.caseALaPosition(p.offset(dir));
+        if (case_ == null)
+            return;
+        machine = case_.machine;
+        if (machine == null)
+            return;
+        // For now we only manage 1 input and 1 output so we'll just use
+        // index 0 for input and output without thinking.
+        machine.addInput(0, this, 0);
+    }
+
+    @Override
+    public MachineProtoTapis reset_clone()
+    {
+        var res = new MachineProtoTapis();
+        res.dir = dir;
+        res.input = input;
+        return res;
+    }
+
     @Override
     public Direction input_dir()
     {
         return input;
+    }
+
+    @Override
+    public void set_global_orient(Direction d)
+    {
+        final int delta = ((input.asIndex() - dir.asIndex()) + 4) % 4;
+        dir = d;
+        input = Direction.fromIndex((dir.asIndex() + delta)%4);
     }
 
     @Override

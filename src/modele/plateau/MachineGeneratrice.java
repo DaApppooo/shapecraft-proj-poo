@@ -12,6 +12,14 @@ public class MachineGeneratrice extends Machine<Item, Item, Item, Item> {
     }
 
     @Override
+    public MachineGeneratrice reset_clone()
+    {
+        var res = new MachineGeneratrice();
+        res.dir = dir;
+        return res;
+    }
+
+    @Override
     public void setup(Point p, Plateau plat)
     {
         super.setup(p, plat);

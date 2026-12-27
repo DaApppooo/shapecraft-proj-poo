@@ -1,18 +1,29 @@
 package modele.item;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ItemShape extends Item {
-    private SubShape[] tabSubShapes;
-    private Color[] tabColors;
-    public enum Layer {one, two, three};
+    private List<SubShape> tabSubShapes;
+    private List<Color> tabColors;
 
-    public SubShape[] getSubShapes(Layer l) {
-        switch(l) {
-            case one : return new SubShape[] {tabSubShapes[0], tabSubShapes[1], tabSubShapes[2], tabSubShapes[3]};
+    public int layer_count()
+    {
+        return tabSubShapes.size() / 4;
+    }
+    
+    public SubShape[] getSubShapes(int l)
+    {
+        if (l*4+3 >= tabSubShapes.size())
+            throw new IllegalStateException("Unexpected value: " + l);
 
-            // TODO two & three
-            default:
-                throw new IllegalStateException("Unexpected value: " + l);
-        }
+        return new SubShape[]
+        {
+            tabSubShapes.get(l*4 + 0),
+            tabSubShapes.get(l*4 + 1),
+            tabSubShapes.get(l*4 + 2),
+            tabSubShapes.get(l*4 + 3)
+        };
     }
 
     @Override
@@ -24,19 +35,27 @@ public class ItemShape extends Item {
     @Override
     public ItemShape clone()
     {
-        return new ItemShape(tabSubShapes.clone(), tabColors.clone());
+        var other = new ItemShape(new ArrayList<>(), new ArrayList<>());
+        other.tabColors.addAll(tabColors);
+        other.tabSubShapes.addAll(tabSubShapes);
+        return other;
     }
 
-    public Color[] getColors(Layer l) {
-        switch(l) {
-            case one : return new Color[] {tabColors[0], tabColors[1], tabColors[2], tabColors[3]};
-            // TODO two & three
-            default:
-                throw new IllegalStateException("Unexpected value: " + l);
-        }
+    public Color[] getColors(int l)
+    {
+        if (l*4+3 >= tabSubShapes.size())
+            throw new IllegalStateException("Unexpected value: " + l);
+
+        return new Color[]
+        {
+            tabColors.get(l*4 + 0),
+            tabColors.get(l*4 + 1),
+            tabColors.get(l*4 + 2),
+            tabColors.get(l*4 + 3)
+        };
     }
 
-    private ItemShape(SubShape[] tabSubShapes, Color[] tabColors)
+    private ItemShape(List<SubShape> tabSubShapes, List<Color> tabColors)
     {
         this.tabSubShapes = tabSubShapes;
         this.tabColors = tabColors;
@@ -47,80 +66,51 @@ public class ItemShape extends Item {
      * @param str : codage : (sous forme + couleur ) * (haut-droit, bas-droit, bas-gauche, haut-gauche) * 3 Layers
      *            str.length multiple de 4
      */
-    public ItemShape(String str) {
-
-        tabSubShapes = new SubShape[str.length()/2 ];
-        tabColors = new Color[str.length()/2];
+    public ItemShape(String str)
+    {
+        tabSubShapes = new ArrayList<SubShape>();
+        tabColors = new ArrayList<Color>();
 
         for (int i = 0; i < 4; i++) { // fait uniquement pour la première couche
             switch (str.charAt(i*2)) {
-                case 'C' : tabSubShapes[i] = SubShape.Carre;break;
-                case '-' : tabSubShapes[i] = SubShape.None;break;
+                case 'C' : tabSubShapes.add(SubShape.Carre); break;
+                case '-' : tabSubShapes.add(SubShape.None);  break;
                 default:
                     throw new IllegalStateException("Unexpected value: " + str.charAt(i));
             }
 
             switch (str.charAt((i*2 + 1))) {
-                case 'r' : tabColors[i] = Color.Red; break;
-                case 'b' : tabColors[i] = Color.White; break;
-                case '-' : tabColors[i] = null; break;
+                case 'r' : tabColors.add(Color.Red);   break;
+                case 'b' : tabColors.add(Color.White); break;
+                case '-' : tabColors.add(null);        break;
                 default:
                     throw new IllegalStateException("Unexpected value: " + str.charAt((i + 1)*2));
             }
-
-
         }
-
     }
-
-
-
 
     // TODO : écrire l'ensemble des fonctions de transformation souhaitées, définir les paramètres éventuels (sens, axe, etc.)
-    public void rotate() {
-
-        SubShape[] bufferSubShapes = new SubShape[4];
-        bufferSubShapes[0] = tabSubShapes[3];
-        bufferSubShapes [1] = tabSubShapes[0];
-        bufferSubShapes [2] = tabSubShapes[1];
-        bufferSubShapes [3] = tabSubShapes[2];
-
-        Color[] bufferColors = new Color[4];
-        bufferColors[0] = tabColors[3];
-        bufferColors [1] = tabColors[0];
-        bufferColors [2] = tabColors[1];
-        bufferColors [3] = tabColors[2];
-
-        tabSubShapes = bufferSubShapes;
-        tabColors = bufferColors;
-
-
+    public void rotate()
+    {
+        throw new RuntimeException("TODO");
     }
-    public void stack(ItemShape ShapeSup)
-    { // ShapeSup est empilé sur this
 
+    public void stack(ItemShape shape_sup)
+    { // ShapeSup est empilé sur this
+        tabSubShapes.addAll(shape_sup.tabSubShapes);
+        tabColors.addAll(shape_sup.tabColors);
     }
 
     public ItemShape cut()
     { // this et l'objet retourné correpondent au deux sorties
-        var bufSubShapeRet = new SubShape[4];
-        var bufColorRet = new Color[4];
-        bufSubShapeRet[0] = tabSubShapes[0];
-        bufSubShapeRet[2] = tabSubShapes[2];
-        bufColorRet[0] =    tabColors[0];
-        bufColorRet[2] =    tabColors[2];
-        tabSubShapes[0] = null;
-        tabSubShapes[2] = null;
-        tabColors[0] = null;
-        tabColors[2] = null;
-        return new ItemShape(bufSubShapeRet, bufColorRet);
+        throw new RuntimeException("TODO");
     }
 
     public void color(Color c)
     {
         for (int i = 0; i < 4; i++)
         {
-            tabColors[i] = tabColors[i].mix(c);
+            tabColors.set(i, tabColors.get(i).mix(c));
         }
     }
 

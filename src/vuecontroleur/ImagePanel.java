@@ -15,6 +15,26 @@ public class ImagePanel extends JPanel
     private double angle;
     private float xoffset;
     private float yoffset;
+    // Total size (texture should be stretched along what amount of grid cells)
+    private modele.plateau.Point size;
+    // Relative position within the texture (how many cells away we are from the sub_pos=(0,0) JPanel)
+    private modele.plateau.Point sub_pos;
+
+    ImagePanel()
+    {
+        super();
+        size = new modele.plateau.Point(1, 1);
+        sub_pos = new modele.plateau.Point(0, 0);
+    }
+
+    public void setSize(modele.plateau.Point size)
+    {
+        this.size = size;
+    }
+    public void setSubPos(modele.plateau.Point sub_pos)
+    {
+        this.sub_pos = sub_pos;
+    }
 
     public void setBackground(Image _imgBackground)
     {
@@ -74,7 +94,20 @@ public class ImagePanel extends JPanel
         g.rotate(angle, getWidth()/2.0, getHeight()/2.0);
         if (imgBackground != null)
         {
-            g.drawImage(imgBackground, xBack, yBack, widthBack, heigthBack, this);
+            final int sprite_unit = 192;
+            g.drawImage(
+                imgBackground,
+                // DST:
+                xBack, yBack,
+                (xBack + widthBack),
+                (yBack + heigthBack),
+                // SRC:
+                sprite_unit * sub_pos.x,
+                sprite_unit * sub_pos.y,
+                sprite_unit * (sub_pos.x+1),
+                sprite_unit * (sub_pos.y+1),
+                this
+            );
         }
 
         g.translate(xoffset * getWidth(), yoffset * getHeight());
@@ -98,30 +131,31 @@ public class ImagePanel extends JPanel
 
         if (shape != null)
         {
-            // TODO autres layers
-            SubShape[] tabS = shape.getSubShapes(ItemShape.Layer.one);
-            modele.item.Color[] tabC = shape.getColors(ItemShape.Layer.one);
-
-            for (int i = 0; i < 4; i++)
+            for (int j = 0; j < shape.layer_count(); j++)
             {
-                // C'est quant même bcp plus clean comme ça nn ?
-                SubShape ss = tabS[i];
+                SubShape[] tabS = shape.getSubShapes(j);
+                modele.item.Color[] tabC = shape.getColors(j);
 
-                if (ss != SubShape.None)
+                for (int i = 0; i < 4; i++)
                 {
+                    // C'est quant même bcp plus clean comme ça nn ?
+                    SubShape ss = tabS[i];
 
-                    g.setColor(tabC[i].color);
+                    if (ss != SubShape.None)
+                    {
 
-                    ss.draw(g, new Rectangle(
-                            xFront + (widthFront / 2) * ((i >> 1) ^ 1),
-                            yFront + (heigthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)),
-                            widthFront / 2,
-                            heigthFront / 2
-                    ));
+                        g.setColor(tabC[i].color);
+
+                        ss.draw(g, new Rectangle(
+                                xFront + (widthFront / 2) * ((i >> 1) ^ 1),
+                                yFront + (heigthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)),
+                                widthFront / 2,
+                                heigthFront / 2
+                        ));
+                    }
                 }
             }
         }
-        //end paintComponent
     }
 }
 
