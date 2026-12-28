@@ -1,10 +1,14 @@
 package modele.plateau;
 
 import modele.item.Item;
+import modele.item.ItemShape;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
 import javax.swing.text.Position;
+
+import java.awt.Image;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.function.Function;
@@ -34,39 +38,32 @@ import java.util.function.Function;
  * sortie1()/sortie2() ; executer() est entièrement générique et commun
  * à toutes les machines.
  */
-public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item, S2 extends Item> {
-    protected final int tailleBuffer;
-    private final int nbEntrees;
-    private final int nbSorties;
+public abstract class Machine {
 
-    private Machine<?, ?, ?, ?> amont1;
-    private int idBufferSortieAmont1;
-    private Machine<?, ?, ?, ?> amont2;
-    private int idBufferSortieAmont2;
+    private Machine input_machine;
 
-    private final Queue<E1> bufferEntree1 = new LinkedList<>();
-    protected final Queue<E2> bufferEntree2 = new LinkedList<>();
-
-    private S1 bufferSortie1;
-    private S2 bufferSortie2;
+    // MAIN BUFFERS
+    protected ItemShape input_buffer;
+    protected ItemShape output_buffer;
+    public boolean has_input;
+    public boolean has_output;
 
     public Point pos;
     public Direction dir;
 
-    public Machine(int tailleBuffer, int nbEntrees, int nbSorties, Direction dir) {
-        this.tailleBuffer = tailleBuffer;
-        this.nbEntrees = nbEntrees;
-        this.nbSorties = nbSorties;
-        this.dir = dir;
+    public Machine(boolean has_input, boolean has_output) {
+        this.has_input = has_input;
+        this.has_output = has_output;
+        this.dir = Direction.North;
     }
-
-    abstract public Machine<E1, E2, S1, S2> reset_clone();
+    
+    abstract public Machine reset_clone();
 
     public void setup(Point p, Plateau plateau)
     {
         Case case_;
-        Machine<?, ?, ?, ?> machine;
-        while (nbEntrees > 0)
+        Machine machine;
+        while (has_input)
         {
             case_ = plateau.caseALaPosition(p.offset(dir.flip()));
             if (case_ == null)
@@ -74,13 +71,13 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
             machine = case_.machine;
             if (machine == null)
                 break;
-            if (machine.nbSorties == 0)
+            if (machine.has_output)
                 break;
-            this.addInput(0, machine, 0);
+            this.connect_input(machine);
             break;
         }
 
-        while (nbSorties > 0)
+        while (has_output)
         {
             // Check if self should connect with next
             case_ = plateau.caseALaPosition(p.offset(dir));
@@ -89,9 +86,9 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
             machine = case_.machine;
             if (machine == null)
                 break;
-            if (machine.nbEntrees == 0)
+            if (machine.has_input)
                 break;
-            machine.addInput(0, this, 0);
+            machine.connect_input(this);
             break;
         }
     }
@@ -110,107 +107,69 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     }
 
     /** Connecte le buffer d'entrée idBufferEntree (0 ou 1) de this au buffer de sortie idBufferSortieAmont (0 ou 1) de machineAmont. */
-    public void addInput(int idBufferEntree, Machine<?, ?, ?, ?> machineAmont, int idBufferSortieAmont) {
-        assert dir == machineAmont.input_dir();
-        System.out.println(String.format("%s -> %s", machineAmont.getClass().getName(), getClass().getName()));
-        if (idBufferEntree == 0) {
-            amont1 = machineAmont;
-            idBufferSortieAmont1 = idBufferSortieAmont;
-        } else {
-            amont2 = machineAmont;
-            idBufferSortieAmont2 = idBufferSortieAmont;
-        }
+    public void connect_input(Machine input_machine) {
+        assert dir == input_machine.input_dir();
+        System.out.println(String.format("%s -> %s", input_machine.getClass().getName(), getClass().getName()));
+        this.input_machine = input_machine;
     }
 
-    /** Dépose directement item dans le buffer d'entrée 1, sans passer par une machine amont (amorçage). */
-    public void initialiserEntree1(E1 item) {
-        bufferEntree1.add(item);
-    }
-
-    /** Retire et renvoie l'item présent à l'emplacement de sortie idBufferSortie (0 ou 1), ou null s'il est vide. */
-    private Item retirerSortie(int idBufferSortie) {
-        if (idBufferSortie == 0) {
-            Item item = bufferSortie1;
-            bufferSortie1 = null;
-            return item;
-        } else {
-            Item item = bufferSortie2;
-            bufferSortie2 = null;
-            return item;
-        }
-    }
-
-    /** Dépose item dans le buffer de sortie 1 ; à appeler depuis traiter(). */
-    protected boolean sortie1(S1 item) {
-        if (bufferSortie1 == null)
+    // Try putting item in machine. If fails, returns false, otherwise returns true.
+    public boolean put(ItemShape item)
+    {
+        if (has_input && input_buffer == null)
         {
-            bufferSortie1 = item;
+            input_buffer = item;
             return true;
         }
         return false;
     }
 
-    /** Dépose item dans le buffer de sortie 2 ; à appeler depuis traiter(). */
-    protected boolean sortie2(S2 item) {
-        if (bufferSortie1 == null)
-        {
-            bufferSortie2 = item;
-            return true;
-        }
-        return false;
+    // Just checks if there's something in the input buffer.
+    public boolean check_input()
+    {
+        return has_input && input_buffer != null;
     }
-
-    /** Consulte le buffer de sortie 1 sans le vider (pour la vue, qui doit pouvoir le lire à chaque rafraîchissement). */
-    public S1 getSortie1() {
-        return bufferSortie1;
-    }
-
-    protected abstract void traiter(E1 entree1, E2 entree2);
-    public abstract void draw(VueControleur vc, ImagePanel panel);
     
-    public static <A, B> boolean canCast(B obj)
+    // Retrieve the value from the input buffer and empty that buffer.
+    public ItemShape poll_input()
     {
-        try
-        {
-            A a = (A)obj;
-            return true;
-        }
-        catch (ClassCastException e)
-        {
-            return false;
-        }
+        assert has_input;
+        return input_buffer;
     }
-    private int[] idBufferSorties()
+
+    // If the input should not be taken out from the input buffer, you can put it back.
+    public void put_back(ItemShape item)
     {
-        return new int[]{idBufferSortieAmont1, idBufferSortieAmont2};
+        assert has_input;
+        input_buffer = item;
     }
-    private Machine[] amonts()
+
+    // Checks if the output buffer is empty.
+    public boolean can_send()
     {
-        return new Machine[]{amont1, amont2};
+        assert has_output;
+        return output_buffer == null;
     }
-    public void executer() {
-        if (nbEntrees == 0)
-        {
-            traiter(null, null);
-            return;
+
+    // Moves `item` into the output buffer.
+    public void send(ItemShape item)
+    {
+        assert has_output && output_buffer != null;
+        output_buffer = item;
+    }
+    
+    // The default only retrieves the value from the previous machine if there's any.
+    public void update()
+    {
+        if (
+            input_buffer == null
+        &&  input_machine != null
+        &&  input_machine.output_buffer != null
+        ) {
+            assert input_machine.has_output;
+            input_buffer = input_machine.output_buffer;
+            input_machine.output_buffer = null;
         }
-        if (nbEntrees > 0 && amont1 != null && bufferEntree1.size() < tailleBuffer)
-        {
-            bufferEntree1.add((E1)amont1.retirerSortie(idBufferSortieAmont1));
-        }
-        if (nbEntrees > 1 && amont2 != null && bufferEntree2.size() < tailleBuffer)
-        {
-            bufferEntree2.add((E2)amont2.retirerSortie(idBufferSortieAmont2));
-        }
-        
-        // Avoid polling if one output isn't empty or if one input buffer is empty.
-        if (nbSorties > 0 && (bufferSortie1 != null || bufferEntree1.size() == 0))
-            return;
-        if (nbSorties > 1 && (bufferSortie2 != null || bufferEntree2.size() == 0))
-            return;
-        E1 e1 = bufferEntree1.poll();
-        E2 e2 = bufferEntree2.poll();
-        traiter(e1, e2);
     }
     
     // Returns the size (w, h) without rotation (the unit is 'grid cells')
@@ -221,6 +180,14 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     public Point draw_sub_pos()
     {
         return new Point(0, 0);
+    }
+
+    abstract public Image get_current_image(VueControleur vc);
+
+    public void draw(VueControleur vc, ImagePanel panel)
+    {
+        panel.setBackground(get_current_image(vc));
+        panel.setRotation(dir.getAngle());
     }
 
     // Called when replaced by another machine or removed from the map.

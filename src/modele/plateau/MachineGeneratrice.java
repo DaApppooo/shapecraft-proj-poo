@@ -1,14 +1,18 @@
 package modele.plateau;
 
+import java.awt.Image;
+
 import modele.item.Item;
+import modele.item.ItemShape;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
-public class MachineGeneratrice extends Machine<Item, Item, Item, Item> {
-    public Item gisement;
+public class MachineGeneratrice extends Machine {
+    public ItemShape gisement;
     
-    public MachineGeneratrice() {
-        super(2, 0, 1, Direction.North);
+    public MachineGeneratrice()
+    {
+        super(false, true);
     }
 
     @Override
@@ -26,23 +30,27 @@ public class MachineGeneratrice extends Machine<Item, Item, Item, Item> {
         var case_ = plat.caseALaPosition(p);
         if (case_.gisement != null)
         {
-            gisement = case_.gisement;
+            gisement = (ItemShape)case_.gisement;
             System.out.println(String.format("MachineGen posee sur %s", gisement.toString()));
         }
     }
 
     @Override
-    protected void traiter(Item entree1, Item entree2) {
+    public void update()
+    {
+        super.update();
         if (gisement == null)
             return;
-        if (sortie1(gisement.clone()))
+        if (can_send())
+        {
+            send(gisement.clone());
             System.out.println("Génération d'un " + gisement.toString());
+        }
     }
-    
+
     @Override
-    public void draw(VueControleur vc, ImagePanel panel)
+    public Image get_current_image(VueControleur vc)
     {
-        panel.setBackground(vc.icoGeneratrice);
-        panel.setRotation(dir.getAngle());
+        return vc.icoGeneratrice;
     }
 }

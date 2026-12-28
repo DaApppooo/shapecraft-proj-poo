@@ -11,14 +11,14 @@ public class Case {
 
 
     protected Plateau plateau;
-    protected Machine<?, ?, ?, ?> machine;
+    protected Machine machine;
     protected Item gisement; // certaines cases sont des gisements, pour placer des mines
 
-    public void setMachine(Machine<?, ?, ?, ?> m) {
+    public void setMachine(Machine m) {
         machine = m;
     }
 
-    public Machine<?, ?, ?, ?> getMachine() {
+    public Machine getMachine() {
         return machine;
     }
     public Item getGisement() { return gisement; }

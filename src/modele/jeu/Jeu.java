@@ -8,7 +8,7 @@ import modele.item.ItemChaine;
 
 public class Jeu extends Thread{
     private Plateau plateau;
-    public Machine<?, ?, ?, ?> selected_machine;
+    public Machine selected_machine;
     public Direction selected_orient;
 
     public Jeu()
@@ -16,17 +16,6 @@ public class Jeu extends Thread{
         selected_machine = null;
 
         plateau = new Plateau();
-
-        var gen = new MachineGeneratrice();
-        var aff = new MachineProtoTapis();
-        var poub = new MachinePoubelle<ItemChaine>();
-
-        aff.addInput(0, gen, 0);
-        poub.addInput(0, aff, 0);
-
-        plateau.setMachine(1, 1, gen);
-        plateau.setMachine(2, 1, aff);
-        plateau.setMachine(3, 1, poub);
 
         start();
     }
@@ -36,7 +25,7 @@ public class Jeu extends Thread{
         return plateau;
     }
 
-    public Machine<?, ?, ?, ?> getSelectedMachine()
+    public Machine getSelectedMachine()
     {
         return selected_machine;
     }
@@ -59,7 +48,7 @@ public class Jeu extends Thread{
     }
 
     /** Appelée par le contrôleur lors d'un clic sur un bouton du panneau de machines */
-    public void choisirMachine(Machine<?, ?, ?, ?> classeMachine)
+    public void choisirMachine(Machine classeMachine)
     {
         System.out.println("machine choisie : " + classeMachine.getClass().getSimpleName());
         selected_machine = classeMachine;

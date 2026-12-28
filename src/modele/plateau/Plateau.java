@@ -72,11 +72,11 @@ public class Plateau extends Observable implements Runnable {
             grilleCases[p.x][p.y].machine = null;
         }
     }
-    public void removeMachine(Machine<?, ?, ?, ?> m)
+    public void removeMachine(Machine m)
     { removeMachine(m.pos); }
 
     // Doesn't call `remove` for the given machine (to avoid infinite recursion)
-    public void removeMachineRaw(Machine<?, ?, ?, ?> m)
+    public void removeMachineRaw(Machine m)
     {
         Point p = m.pos;
         if (grilleCases[p.x][p.y].getMachine() != null)
@@ -86,7 +86,7 @@ public class Plateau extends Observable implements Runnable {
     }
     
 
-    public void setMachine(int x, int y, Machine<?, ?, ?, ?> m) {
+    public void setMachine(int x, int y, Machine m) {
         if (m.getClass().getName() == "modele.plateau.MachinePartialInput")
         {
             db++;
@@ -131,7 +131,7 @@ public class Plateau extends Observable implements Runnable {
             for (int y = 0; y < SIZE_Y; y++) {
                 Case c = grilleCases[x][y];
                 if (c.getMachine() != null) {
-                    c.getMachine().executer();
+                    c.getMachine().update();
                 }
             }
         }
