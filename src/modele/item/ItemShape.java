@@ -104,10 +104,13 @@ public class ItemShape extends Item {
             int index_first = i*NUM;
             //rotate this layer
             SubShape first_shape = tabSubShapes.get(index_first);
+            Color first_color = tabColors.get(index_first);
             for (int n=0; n<NUM-1; n++) {
                 tabSubShapes.set(index_first + n, tabSubShapes.get(index_first + n + 1));
+                tabColors.set(index_first + n, tabColors.get(index_first + n + 1));
             }
             tabSubShapes.set(index_first + NUM-1, first_shape);
+            tabColors.set(index_first + NUM-1, first_color);
         }
     }
 

@@ -66,7 +66,7 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     {
         Case case_;
         Machine<?, ?, ?, ?> machine;
-        while (nbSorties > 0)
+        while (nbEntrees > 0)
         {
             case_ = plateau.caseALaPosition(p.offset(dir.flip()));
             if (case_ == null)
@@ -74,13 +74,13 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
             machine = case_.machine;
             if (machine == null)
                 break;
-            if (machine.nbEntrees == 0)
+            if (machine.nbSorties == 0)
                 break;
             this.addInput(0, machine, 0);
             break;
         }
 
-        while (nbEntrees > 0)
+        while (nbSorties > 0)
         {
             // Check if self should connect with next
             case_ = plateau.caseALaPosition(p.offset(dir));
@@ -89,7 +89,7 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
             machine = case_.machine;
             if (machine == null)
                 break;
-            if (machine.nbSorties == 0)
+            if (machine.nbEntrees == 0)
                 break;
             machine.addInput(0, this, 0);
             break;

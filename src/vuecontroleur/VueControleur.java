@@ -89,7 +89,7 @@ public class VueControleur extends JFrame implements Observer {
         icoMine = new ImageIcon("./data/sprites/buildings/miner.png").getImage();
         icoGeneratrice = new ImageIcon("./data/sprites/buildings/item_producer.png").getImage();
         icoStack = new ImageIcon("./data/sprites/buildings/stacker.png").getImage();
-        icoRotation = new ImageIcon("./data/sprites/buildings/rotater.png").getImage();
+        icoRotation = new ImageIcon("./data/sprites/buildings/rotater-ccw.png").getImage();
     }
 
     private void setKeyBindings()
