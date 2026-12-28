@@ -115,19 +115,20 @@ public class ItemShape extends Item {
 
     public ItemShape cut()
     {
-        throw new RuntimeException("TODO");
-        /*List<SubShape> cutted_subshapes = tabSubShapes;
+        //throw new RuntimeException("TODO");
+        List<SubShape> cutted_subshapes = new ArrayList<>(tabSubShapes);
+
         for (int i=0; i<tabSubShapes.size(); i++)
         {
-            bool this_keep = false;
+            boolean this_keep = (((i+1)%2)-1)<0;
 
             if (this_keep){
-
+                cutted_subshapes.set(i, SubShape.None);
             }else{
-
+                tabSubShapes.set(i, SubShape.None);
             }
         }
-        ItemShape cutted_shape = new ItemShape(cutted_subshapes, tabColors);*/
+        return new ItemShape(cutted_subshapes, tabColors);
     }
 
     public void color(Color c)
