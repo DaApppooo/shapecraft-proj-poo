@@ -96,7 +96,19 @@ public class ItemShape extends Item {
     // TODO : écrire l'ensemble des fonctions de transformation souhaitées, définir les paramètres éventuels (sens, axe, etc.)
     public void rotate()
     {
-        throw new RuntimeException("TODO");
+        int NUM = 4; //number of shape per layer
+        int layer_number = tabSubShapes.size()/NUM;
+
+        //parcourir every layers
+        for (int i=0; i<layer_number; i++){
+            int index_first = i*NUM;
+            //rotate this layer
+            SubShape first_shape = tabSubShapes.get(index_first);
+            for (int n=0; n<NUM-1; n++) {
+                tabSubShapes.set(index_first + n, tabSubShapes.get(index_first + n + 1));
+            }
+            tabSubShapes.set(index_first + NUM-1, first_shape);
+        }
     }
 
     public void stack(ItemShape shape_sup)
@@ -106,8 +118,20 @@ public class ItemShape extends Item {
     }
 
     public ItemShape cut()
-    { // this et l'objet retourné correpondent au deux sorties
+    {
         throw new RuntimeException("TODO");
+        /*List<SubShape> cutted_subshapes = tabSubShapes;
+        for (int i=0; i<tabSubShapes.size(); i++)
+        {
+            bool this_keep = false;
+
+            if (this_keep){
+
+            }else{
+
+            }
+        }
+        ItemShape cutted_shape = new ItemShape(cutted_subshapes, tabColors);*/
     }
 
     public void color(Color c)
