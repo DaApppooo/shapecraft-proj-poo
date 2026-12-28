@@ -16,7 +16,7 @@ public class ItemShape extends Item {
     {
         if (l*4+3 >= tabSubShapes.size())
             throw new IllegalStateException("Unexpected value: " + l);
-
+        
         return new SubShape[]
         {
             tabSubShapes.get(l*4 + 0),
@@ -71,9 +71,11 @@ public class ItemShape extends Item {
         tabSubShapes = new ArrayList<SubShape>();
         tabColors = new ArrayList<Color>();
 
-        for (int i = 0; i < 4; i++) { // fait uniquement pour la première couche
+        for (int i = 0; i < 4; i++)
+        { // fait uniquement pour la première couche
             switch (str.charAt(i*2)) {
                 case 'C' : tabSubShapes.add(SubShape.Carre); break;
+                case 'O' : tabSubShapes.add(SubShape.Circle); break;
                 case '-' : tabSubShapes.add(SubShape.None);  break;
                 default:
                     throw new IllegalStateException("Unexpected value: " + str.charAt(i));
@@ -81,7 +83,9 @@ public class ItemShape extends Item {
 
             switch (str.charAt((i*2 + 1))) {
                 case 'r' : tabColors.add(Color.Red);   break;
-                case 'b' : tabColors.add(Color.White); break;
+                case 'w' : tabColors.add(Color.White); break;
+                case 'b' : tabColors.add(Color.Blue); break;
+                case 'g' : tabColors.add(Color.Green); break;
                 case '-' : tabColors.add(null);        break;
                 default:
                     throw new IllegalStateException("Unexpected value: " + str.charAt((i + 1)*2));

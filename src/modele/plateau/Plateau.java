@@ -38,16 +38,30 @@ public class Plateau extends Observable implements Runnable {
         return caseALaPosition(new Point(p.offset(d)));
     }
 
-    private void initPlateauVide() {
-
+    private void initPlateauVide()
+    {
         for (int x = 0; x < SIZE_X; x++) {
             for (int y = 0; y < SIZE_Y; y++) {
                 grilleCases[x][y] = new Case(this);
                 map.put(grilleCases[x][y], new Point(x, y));
+                var cx = x - SIZE_X/2; // centered x (where 0 is center)
+                var cy = y - SIZE_X/2; // centered y (where 0 is center)
+                if (cx * cy >= (SIZE_X - 4))
+                {
+                    if (x >= y)
+                        grilleCases[x][y].gisement = new ItemShape("Ow------");
+                    else
+                        grilleCases[x][y].gisement = new ItemShape("Cg------");
+                }
+                else if (-cx * cy >= (SIZE_X - 4))
+                {
+                    if (x >= y)
+                        grilleCases[x][y].gisement = new ItemShape("Cr------");
+                    else
+                        grilleCases[x][y].gisement = new ItemShape("Cb------");
+                }
             }
         }
-        
-        grilleCases[12][12].gisement = new ItemShape("CrCrCrCr");
     }
 
     public void removeMachine(Point p)
@@ -92,7 +106,6 @@ public class Plateau extends Observable implements Runnable {
         m.pos = new Point(x, y);
         m.setup(new Point(x, y), this);
         IO.println("Placed '%s' at (%d, %d)".formatted(m.getClass().getName(), x, y));
-        
     }
 
 

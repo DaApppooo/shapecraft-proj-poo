@@ -42,9 +42,9 @@ public class VueControleur extends JFrame implements Observer {
     public Image[] icosBeltRight;
     public Image icoPoubelle;
     public Image icoMine;
-    public Image icoRotater;
     public Image icoGeneratrice;
     public Image icoStack;
+    public Image icoRotation;
 
     private Point mouse_hover = null;
 
@@ -87,9 +87,9 @@ public class VueControleur extends JFrame implements Observer {
 
         icoPoubelle = new ImageIcon("./data/sprites/buildings/trash.png").getImage();
         icoMine = new ImageIcon("./data/sprites/buildings/miner.png").getImage();
-        icoRotater = new ImageIcon("./data/sprites/buildings/rotater.png").getImage();
         icoGeneratrice = new ImageIcon("./data/sprites/buildings/item_producer.png").getImage();
         icoStack = new ImageIcon("./data/sprites/buildings/stacker.png").getImage();
+        icoRotation = new ImageIcon("./data/sprites/buildings/rotater.png").getImage();
     }
 
     private void setKeyBindings()
@@ -204,6 +204,7 @@ public class VueControleur extends JFrame implements Observer {
         panneauMachines.add(creerBouton(icosBeltLeft[0], null, MachineProtoTapis.new_turn_left()));
         panneauMachines.add(creerBouton(icoPoubelle, null, new MachinePoubelle()));
         panneauMachines.add(creerBouton(icoStack, null, new MachineStack()));
+        panneauMachines.add(creerBouton(icoRotation, null, new MachineRotation()));
 
         JPanel panneauDroite = new JPanel(new BorderLayout());
         panneauDroite.add(panneauMachines, BorderLayout.NORTH);

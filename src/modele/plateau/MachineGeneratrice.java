@@ -35,8 +35,8 @@ public class MachineGeneratrice extends Machine<Item, Item, Item, Item> {
     protected void traiter(Item entree1, Item entree2) {
         if (gisement == null)
             return;
-        System.out.println("Génération d'un " + gisement.toString());
-        sortie1(gisement.clone());
+        if (sortie1(gisement.clone()))
+            System.out.println("Génération d'un " + gisement.toString());
     }
     
     @Override

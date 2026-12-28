@@ -149,8 +149,8 @@ public class ImagePanel extends JPanel
                         g.setColor(tabC[i].color);
 
                         ss.draw(g, new Rectangle(
-                                xFront + (widthFront / 2) * ((i >> 1) ^ 1) + j,
-                                yFront + (heigthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)) + j,
+                                xFront + (widthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)) + j,
+                                yFront + (heigthFront / 2) * ((i >> 1) & 1) + j,
                                 widthFront / 2,
                                 heigthFront / 2
                         ));

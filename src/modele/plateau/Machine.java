@@ -141,13 +141,23 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     }
 
     /** Dépose item dans le buffer de sortie 1 ; à appeler depuis traiter(). */
-    protected void sortie1(S1 item) {
-        bufferSortie1 = item;
+    protected boolean sortie1(S1 item) {
+        if (bufferSortie1 == null)
+        {
+            bufferSortie1 = item;
+            return true;
+        }
+        return false;
     }
 
     /** Dépose item dans le buffer de sortie 2 ; à appeler depuis traiter(). */
-    protected void sortie2(S2 item) {
-        bufferSortie2 = item;
+    protected boolean sortie2(S2 item) {
+        if (bufferSortie1 == null)
+        {
+            bufferSortie2 = item;
+            return true;
+        }
+        return false;
     }
 
     /** Consulte le buffer de sortie 1 sans le vider (pour la vue, qui doit pouvoir le lire à chaque rafraîchissement). */
