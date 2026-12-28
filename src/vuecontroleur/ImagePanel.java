@@ -74,7 +74,7 @@ public class ImagePanel extends JPanel
         var g = (Graphics2D) g_;
         super.paintComponent(g);
 
-        final int bordure = 1;
+        final int bordure = 0;
         final int xBack = bordure;
         final int yBack = bordure;
         final int widthBack = getWidth() - bordure * 2;
@@ -89,7 +89,10 @@ public class ImagePanel extends JPanel
         final int heigthFront = subPartHeigth * 2;
 
         // cadre
+        var prev = g.getColor();
+        g.setColor(Color.GRAY);
         g.drawRoundRect(bordure, bordure, widthBack, heigthBack, bordure, bordure);
+        g.setColor(prev);
 
         g.rotate(angle, getWidth()/2.0, getHeight()/2.0);
         if (imgBackground != null)
@@ -143,12 +146,11 @@ public class ImagePanel extends JPanel
 
                     if (ss != SubShape.None)
                     {
-
                         g.setColor(tabC[i].color);
 
                         ss.draw(g, new Rectangle(
-                                xFront + (widthFront / 2) * ((i >> 1) ^ 1),
-                                yFront + (heigthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)),
+                                xFront + (widthFront / 2) * ((i >> 1) ^ 1) + j,
+                                yFront + (heigthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)) + j,
                                 widthFront / 2,
                                 heigthFront / 2
                         ));

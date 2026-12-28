@@ -66,7 +66,7 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
     {
         Case case_;
         Machine<?, ?, ?, ?> machine;
-        do
+        while (nbSorties > 0)
         {
             case_ = plateau.caseALaPosition(p.offset(dir.flip()));
             if (case_ == null)
@@ -74,21 +74,26 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
             machine = case_.machine;
             if (machine == null)
                 break;
-            // For now we only manage 1 input and 1 output so we'll just use
-            // index 0 for input and output without thinking.
+            if (machine.nbEntrees == 0)
+                break;
             this.addInput(0, machine, 0);
-        } while (false);
+            break;
+        }
 
-        // Check if self should connect with next
-        case_ = plateau.caseALaPosition(p.offset(dir));
-        if (case_ == null)
-            return;
-        machine = case_.machine;
-        if (machine == null)
-            return;
-        // For now we only manage 1 input and 1 output so we'll just use
-        // index 0 for input and output without thinking.
-        machine.addInput(0, this, 0);
+        while (nbEntrees > 0)
+        {
+            // Check if self should connect with next
+            case_ = plateau.caseALaPosition(p.offset(dir));
+            if (case_ == null)
+                break;
+            machine = case_.machine;
+            if (machine == null)
+                break;
+            if (machine.nbSorties == 0)
+                break;
+            machine.addInput(0, this, 0);
+            break;
+        }
     }
 
     public Direction input_dir()
@@ -174,18 +179,24 @@ public abstract class Machine<E1 extends Item, E2 extends Item, S1 extends Item,
         return new Machine[]{amont1, amont2};
     }
     public void executer() {
-        if (nbEntrees > 0 && amont1 != null)
+        if (nbEntrees == 0)
+        {
+            traiter(null, null);
+            return;
+        }
+        if (nbEntrees > 0 && amont1 != null && bufferEntree1.size() < tailleBuffer)
         {
             bufferEntree1.add((E1)amont1.retirerSortie(idBufferSortieAmont1));
         }
-        if (nbEntrees > 1 && amont2 != null)
+        if (nbEntrees > 1 && amont2 != null && bufferEntree2.size() < tailleBuffer)
         {
             bufferEntree2.add((E2)amont2.retirerSortie(idBufferSortieAmont2));
         }
         
-        if (nbSorties > 0 && bufferSortie1 != null)
+        // Avoid polling if one output isn't empty or if one input buffer is empty.
+        if (nbSorties > 0 && (bufferSortie1 != null || bufferEntree1.size() == 0))
             return;
-        if (nbSorties > 1 && bufferSortie2 != null)
+        if (nbSorties > 1 && (bufferSortie2 != null || bufferEntree2.size() == 0))
             return;
         E1 e1 = bufferEntree1.poll();
         E2 e2 = bufferEntree2.poll();

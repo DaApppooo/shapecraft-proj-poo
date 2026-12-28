@@ -52,4 +52,9 @@ public enum Color {
             case Black -> Black;
         };
     }
+
+    public String toString()
+    {
+        return this.color.toString();
+    }
 }

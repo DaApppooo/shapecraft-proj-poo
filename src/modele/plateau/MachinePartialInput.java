@@ -12,11 +12,13 @@ public class MachinePartialInput extends Machine<ItemShape, Item, Item, Item> {
     public MachinePartialInput(
         Machine<ItemShape, ItemShape, ?, ?> main_machine,
         Direction dir,
-        Point sub_pos
+        Point sub_pos,
+        Point pos
     ) {
         super(2, 1, 0, dir);
         this.main_machine = main_machine;
         this.sub_pos = sub_pos;
+        this.pos = pos;
     }
 
     @Override
@@ -28,6 +30,10 @@ public class MachinePartialInput extends Machine<ItemShape, Item, Item, Item> {
     @Override
     protected void traiter(ItemShape entree1, Item entree2)
     {
+        assert main_machine != null;
+        if (entree1 == null)
+            return;
+        IO.println("PartialInput %s".formatted(entree1.toString()));
         if (main_machine.bufferEntree2.size() < main_machine.tailleBuffer)
             main_machine.bufferEntree2.add(entree1);
     }
@@ -57,5 +63,11 @@ public class MachinePartialInput extends Machine<ItemShape, Item, Item, Item> {
     public void remove(Plateau p)
     {
         p.removeMachineRaw(main_machine);
+    }
+
+    @Override
+    public void executer()
+    {
+        super.executer();
     }
 }

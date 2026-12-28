@@ -29,7 +29,7 @@ public class ItemShape extends Item {
     @Override
     public String toString()
     {
-        return "ItemShape(...)";
+        return "ItemShape(%s, %s)".formatted(tabSubShapes.toString(), tabColors.toString());
     }
 
     @Override

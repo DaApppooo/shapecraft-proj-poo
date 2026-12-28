@@ -18,7 +18,7 @@ public class MachineStack extends Machine<ItemShape, ItemShape, ItemShape, Item>
     public void setup(Point p, Plateau plateau)
     {
         Point partial_pos = p.offset(dir.turnClockwise());
-        twin = new MachinePartialInput(this, dir, new Point(1, 0));
+        twin = new MachinePartialInput(this, dir, new Point(1, 0), partial_pos);
         plateau.setMachine(partial_pos.x, partial_pos.y, twin);
         super.setup(p, plateau);
     }
@@ -34,6 +34,11 @@ public class MachineStack extends Machine<ItemShape, ItemShape, ItemShape, Item>
     @Override
     protected void traiter(ItemShape entree1, ItemShape entree2)
     {
+        if (entree1 == null)
+            return;
+        if (entree2 == null)
+            return;
+        IO.println("Stack %s, %s".formatted(entree1.toString(), entree2.toString()));
         entree1.stack(entree2);
         sortie1(entree1);
     }

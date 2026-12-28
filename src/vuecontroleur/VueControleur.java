@@ -175,7 +175,13 @@ public class VueControleur extends JFrame implements Observer {
                     @Override
                     public void mousePressed(MouseEvent e) {
                         mousePressed = true;
-                        jeu.press(xx, yy);
+                        if (e.getButton() == MouseEvent.BUTTON3)
+                        {
+                            jeu.getPlateau().removeMachine(new Point(xx, yy));
+                            jeu.selected_machine = null;
+                        }
+                        else
+                            jeu.press(xx, yy);
                     }
 
                     @Override
