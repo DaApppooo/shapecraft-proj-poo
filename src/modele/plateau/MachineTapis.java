@@ -119,12 +119,12 @@ public class MachineTapis extends Machine {
         { // Curved belt
             if (belt.input.turnClockwise() == belt.dir)
             {
-                int image_index = (int)(System.currentTimeMillis()/1000)%(vc.icosBeltRight.length);
+                int image_index = (int)(System.currentTimeMillis()/100)%(vc.icosBeltRight.length);
                 ico = vc.icosBeltRight[image_index];
             }
             else if (belt.input.turnAnticlockwise() == belt.dir)
             {
-                int image_index = (int)(System.currentTimeMillis()/1000)%(vc.icosBeltLeft.length);
+                int image_index = (int)(System.currentTimeMillis()/100)%(vc.icosBeltLeft.length);
                 ico = vc.icosBeltLeft[image_index];
             }
             else
@@ -132,7 +132,7 @@ public class MachineTapis extends Machine {
         }
         else
         {
-            int image_index = (int)(System.currentTimeMillis()/1000)%(vc.icosBeltStraight.length);
+            int image_index = (int)(System.currentTimeMillis()/100)%(vc.icosBeltStraight.length);
             ico = vc.icosBeltStraight[image_index];
         }
         return ico;
