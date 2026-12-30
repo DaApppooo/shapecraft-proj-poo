@@ -122,7 +122,6 @@ public class ItemShape extends Item {
 
     public ItemShape cut()
     {
-        //throw new RuntimeException("TODO");
         List<SubShape> cutted_subshapes = new ArrayList<>(tabSubShapes);
 
         for (int i=0; i<tabSubShapes.size(); i++)

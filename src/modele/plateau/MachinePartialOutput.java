@@ -17,6 +17,7 @@ public class MachinePartialOutput extends Machine {
         this.main_machine = main_machine;
         this.sub_pos = sub_pos;
         this.pos = pos;
+        this.dir = dir;
     }
 
     @Override
