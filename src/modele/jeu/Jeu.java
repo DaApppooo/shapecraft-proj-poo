@@ -6,10 +6,10 @@ import java.lang.reflect.InvocationTargetException;
 
 import modele.item.ItemChaine;
 
-public class Jeu extends Thread{
+public class Jeu extends Thread
+{
     private Plateau plateau;
     public Machine selected_machine;
-    public Direction selected_orient;
 
     public Jeu()
     {

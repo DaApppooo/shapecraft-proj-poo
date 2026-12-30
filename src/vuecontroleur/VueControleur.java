@@ -178,9 +178,9 @@ public class VueControleur extends JFrame implements Observer {
         // panneau de droite : un bouton par machine disponible
         JPanel panneauMachines = new JPanel(new GridLayout(3, 1));
         panneauMachines.add(creerBouton(icoGeneratrice, null, new MachineGeneratrice()));
-        panneauMachines.add(creerBouton(icosBeltStraight[0], null, new MachineProtoTapis()));
-        panneauMachines.add(creerBouton(icosBeltRight[0], null, MachineProtoTapis.new_turn_right()));
-        panneauMachines.add(creerBouton(icosBeltLeft[0], null, MachineProtoTapis.new_turn_left()));
+        panneauMachines.add(creerBouton(icosBeltStraight[0], null, new MachineTapis()));
+        panneauMachines.add(creerBouton(icosBeltRight[0], null, MachineTapis.new_turn_right()));
+        panneauMachines.add(creerBouton(icosBeltLeft[0], null, MachineTapis.new_turn_left()));
         panneauMachines.add(creerBouton(icoPoubelle, null, new MachinePoubelle()));
         panneauMachines.add(creerBouton(icoStack, null, new MachineStack()));
         panneauMachines.add(creerBouton(icoRotation, null, new MachineRotation()));
