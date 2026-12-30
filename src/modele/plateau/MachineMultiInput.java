@@ -64,14 +64,19 @@ public abstract class MachineMultiInput extends Machine
         if (index > 0)
             return alt_inputs[index - 1].poll_input();
         assert has_input;
-        return input_buffer;
+        var res = input_buffer;
+        input_buffer = null;
+        return res;
     }
 
     // If the input should not be taken out from the input buffer, you can put it back.
     public void put_back(int index, ItemShape item)
     {
         if (index > 0)
+        {
             alt_inputs[index - 1].put_back(item);
+            return;
+        }
         assert has_input;
         input_buffer = item;
     }

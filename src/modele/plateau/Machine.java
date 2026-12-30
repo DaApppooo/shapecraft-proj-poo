@@ -134,7 +134,9 @@ public abstract class Machine {
     public ItemShape poll_input()
     {
         assert has_input;
-        return input_buffer;
+        var res = input_buffer;
+        input_buffer = null;
+        return res;
     }
 
     // If the input should not be taken out from the input buffer, you can put it back.

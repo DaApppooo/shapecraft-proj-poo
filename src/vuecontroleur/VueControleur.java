@@ -126,30 +126,6 @@ public class VueControleur extends JFrame implements Observer {
 
         tabIP = new ImagePanel[sizeX][sizeY];
 
-        addKeyListener(new KeyListener() {
-            @Override
-            public void keyPressed(KeyEvent e)
-            {
-                if (e.getKeyChar() == 'r')
-                {
-                    jeu.selected_orient = jeu.selected_orient.turnClockwise();
-                    update(getGraphics());
-                }
-            }
-
-            @Override
-            public void keyTyped(KeyEvent e)
-            {
-            
-            }
-
-            @Override
-            public void keyReleased(KeyEvent e)
-            {
-            
-            }
-        });
-
         for (int y = 0; y < sizeY; y++) {
             for (int x = 0; x < sizeX; x++) {
                 ImagePanel iP = new ImagePanel();
