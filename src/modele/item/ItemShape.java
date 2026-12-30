@@ -171,7 +171,7 @@ public class ItemShape extends Item {
 
         for (int i=0; i<tabSubShapes.size(); i++)
         {
-            boolean this_keep = (((i+1)%2)-1)<0;
+            boolean this_keep = ((i+1)%4)<=1;//(((i+1)%2)-1)<0;
 
             if (this_keep){
                 cutted_subshapes.set(i, SubShape.None);
