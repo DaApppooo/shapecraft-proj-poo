@@ -2,8 +2,6 @@ package modele.plateau;
 
 import java.awt.Image;
 
-import modele.item.Item;
-import modele.item.ItemShape;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
@@ -11,26 +9,26 @@ import vuecontroleur.VueControleur;
  * Prototype de tapis : ne fait rien, présente simplement en sortie
  * l'ItemShape reçu à la construction (pour visualiser son rendu).
  */
-public class MachineProtoTapis extends Machine {
+public class MachineTapis extends Machine {
 
     public Direction input; // Can be different from this.dir
                             // if curved.
 
-    public MachineProtoTapis() {
+    public MachineTapis() {
         super(true, true);
         this.input = Direction.North;
     }
 
-    public static MachineProtoTapis new_turn_left()
+    public static MachineTapis new_turn_left()
     {
-        var res = new MachineProtoTapis();
+        var res = new MachineTapis();
         res.dir = Direction.West;
         return res;
     }
 
-    public static MachineProtoTapis new_turn_right()
+    public static MachineTapis new_turn_right()
     {
-        var res = new MachineProtoTapis();
+        var res = new MachineTapis();
         res.dir = Direction.East;
         return res;
     }
@@ -73,9 +71,9 @@ public class MachineProtoTapis extends Machine {
     }
 
     @Override
-    public MachineProtoTapis reset_clone()
+    public MachineTapis reset_clone()
     {
-        var res = new MachineProtoTapis();
+        var res = new MachineTapis();
         res.dir = dir;
         res.input = input;
         return res;
