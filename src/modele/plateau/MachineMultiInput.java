@@ -8,7 +8,8 @@ public abstract class MachineMultiInput extends Machine
 {
     public MachinePartialInput[] alt_inputs;
 
-    public MachineMultiInput(int alt_input_count, boolean has_output) {
+    public MachineMultiInput(int alt_input_count, boolean has_output)
+    {
         super(true, has_output);
         alt_inputs = new MachinePartialInput[alt_input_count];
     }

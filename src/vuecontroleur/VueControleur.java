@@ -126,8 +126,10 @@ public class VueControleur extends JFrame implements Observer {
 
         tabIP = new ImagePanel[sizeX][sizeY];
 
-        for (int y = 0; y < sizeY; y++) {
-            for (int x = 0; x < sizeX; x++) {
+        for (int y = 0; y < sizeY; y++)
+        {
+            for (int x = 0; x < sizeX; x++)
+            {
                 ImagePanel iP = new ImagePanel();
 
                 tabIP[x][y] = iP; // on conserve les cases graphiques dans tabJLabel pour avoir un accès pratique à celles-ci (voir mettreAJourAffichage() )

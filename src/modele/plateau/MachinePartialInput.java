@@ -7,7 +7,8 @@ import modele.item.ItemShape;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
-public class MachinePartialInput extends Machine {
+public class MachinePartialInput extends Machine
+{
     public MachineMultiInput main_machine;
     private Point sub_pos;
     
