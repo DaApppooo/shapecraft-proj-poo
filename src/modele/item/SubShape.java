@@ -12,8 +12,8 @@ public enum SubShape
         {
             case Carre -> g.fillRect(rect.x, rect.y, rect.width, rect.height);
             case Circle -> g.fillOval(
-                    rect.x + rect.width/2,
-                    rect.y + rect.height/2,
+                    rect.x,
+                    rect.y,
                     rect.width,
                     rect.height
             );

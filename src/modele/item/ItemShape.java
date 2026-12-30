@@ -94,7 +94,6 @@ public class ItemShape extends Item {
         }
     }
 
-    // TODO : écrire l'ensemble des fonctions de transformation souhaitées, définir les paramètres éventuels (sens, axe, etc.)
     public void rotate()
     {
         int NUM = 4; //number of shape per layer
@@ -148,8 +147,8 @@ public class ItemShape extends Item {
                 if (
                     tabSubShapes.get(layer*4+i) == SubShape.None
                 ) {
-                    tabSubShapes.set(layer*4+i, other.tabSubShapes.get(layer+4*i));
-                    tabColors.set(layer*4+i, other.tabColors.get(layer+4*i));
+                    tabSubShapes.set(layer*4+i, other.tabSubShapes.get(layer*4+i));
+                    tabColors.set(layer*4+i, other.tabColors.get(layer*4+i));
                 }
             }
         }

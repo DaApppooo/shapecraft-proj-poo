@@ -46,6 +46,8 @@ public class VueControleur extends JFrame implements Observer {
     public Image icoStack;
     public Image icoRotation;
     public Image icoCut;
+    public Image icoInverter;
+    public Image icoMixer;
 
     private Point mouse_hover = null;
 
@@ -92,6 +94,8 @@ public class VueControleur extends JFrame implements Observer {
         icoStack = new ImageIcon("./data/sprites/buildings/stacker.png").getImage();
         icoRotation = new ImageIcon("./data/sprites/buildings/rotater-ccw.png").getImage();
         icoCut = new ImageIcon("./data/sprites/buildings/cutter.png").getImage();
+        icoInverter = new ImageIcon("./data/sprites/buildings/inverter.png").getImage();
+        icoMixer = new ImageIcon("./data/sprites/buildings/mixer.png").getImage();
     }
 
     private void setKeyBindings()
@@ -187,6 +191,8 @@ public class VueControleur extends JFrame implements Observer {
         panneauMachines.add(creerBouton(icoStack, null, new MachineStack()));
         panneauMachines.add(creerBouton(icoRotation, null, new MachineRotation()));
         panneauMachines.add(creerBouton(icoCut, null, new MachineCut()));
+        panneauMachines.add(creerBouton(icoInverter, null, new MachineInversion()));
+        panneauMachines.add(creerBouton(icoMixer, null, new MachineConcat()));
 
         JPanel panneauDroite = new JPanel(new BorderLayout());
         panneauDroite.add(panneauMachines, BorderLayout.NORTH);

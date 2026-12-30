@@ -114,7 +114,6 @@ public class MachineTapis extends Machine {
     {
         Image ico;
         var belt = this;
-        double rotation = belt.input.getAngle();
         if (belt.input != belt.dir)
         { // Curved belt
             if (belt.input.turnClockwise() == belt.dir)
