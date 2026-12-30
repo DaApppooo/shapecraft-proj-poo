@@ -154,7 +154,7 @@ public abstract class Machine {
     // Moves `item` into the output buffer.
     public void send(ItemShape item)
     {
-        assert has_output && output_buffer != null;
+        assert has_output;
         output_buffer = item;
     }
     

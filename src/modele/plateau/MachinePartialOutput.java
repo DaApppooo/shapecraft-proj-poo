@@ -1,8 +1,6 @@
 package modele.plateau;
 
-import modele.item.Item;
-import modele.item.ItemShape;
-import vuecontroleur.ImagePanel;
+import java.awt.Image;
 import vuecontroleur.VueControleur;
 
 public class MachinePartialOutput extends Machine {
@@ -27,25 +25,16 @@ public class MachinePartialOutput extends Machine {
         throw new RuntimeException("Partial machines should not be reset-cloned.");
     }
 
+    // Literally does nothing except present its output.
     @Override
-    protected void update()
-    {
-        assert main_machine != null;
-        IO.println("HUGHRFIOUGDOFIJGODIFJGODIFGJ");
-    }
-    
-    @Override
-    public void draw(VueControleur vc, ImagePanel panel)
-    {
-        panel.setBackground(vc.icoStack);
-        panel.setRotation(dir.getAngle());
-    }
+    public void update()
+    { }
 
     // Returns the size (x, y) without rotation
     @Override
     public Point draw_size()
     {
-        return new Point(2, 1);
+        return main_machine.draw_size();
     }
 
     @Override
@@ -61,8 +50,8 @@ public class MachinePartialOutput extends Machine {
     }
 
     @Override
-    public void executer()
+    public Image get_current_image(VueControleur vc)
     {
-        super.executer();
+        return main_machine.get_current_image(vc);
     }
 }

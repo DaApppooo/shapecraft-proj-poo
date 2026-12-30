@@ -1,26 +1,24 @@
 package modele.plateau;
 
+import java.awt.Image;
+
 import modele.item.Item;
 import modele.item.ItemShape;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
-public class MachineCut extends Machine<ItemShape, Item, ItemShape, ItemShape> {
-    public MachinePartialOutput twin;
+public class MachineCut extends MachineMultiOutput {
     
     public MachineCut()
     {
-        super(2, 1, 2, Direction.North);
-        this.twin = null;
+        super(true, 1);
     }
 
     @Override
     public void setup(Point p, Plateau plateau)
     {
-        Point partial_pos = p.offset(dir.turnClockwise());
-        twin = new MachinePartialOutput(this, dir, new Point(1, 0), partial_pos);
-        plateau.setMachine(partial_pos.x, partial_pos.y, twin);
         super.setup(p, plateau);
+        spawn_partial(plateau, 0, new Point(1, 0), p.offset(dir.turnClockwise()));
     }
 
     @Override
@@ -32,25 +30,15 @@ public class MachineCut extends Machine<ItemShape, Item, ItemShape, ItemShape> {
     }
 
     @Override
-    protected void traiter(ItemShape entree1, Item entree2)
+    public void update()
     {
-        if (entree1 == null)
+        super.update();
+        if (!check_input() || !can_send())
             return;
-        if (entree2 == null)
-            return;
-        IO.println("Cut %s".formatted(entree1.toString()));
-        if (twin.bufferEntree2.size() < twin.tailleBuffer)
-            twin.bufferEntree2.add(entree1.cut());
-        else
-            return;
-        sortie1(entree1);
-    }
-    
-    @Override
-    public void draw(VueControleur vc, ImagePanel panel)
-    {
-        panel.setBackground(vc.icoStack);
-        panel.setRotation(dir.getAngle());
+        var input = poll_input();
+        IO.println("Cut %s".formatted(input.toString()));
+        send(1, input.cut());
+        send(0, input);
     }
 
     // Returns the size (x, y) without rotation
@@ -61,8 +49,8 @@ public class MachineCut extends Machine<ItemShape, Item, ItemShape, ItemShape> {
     }
 
     @Override
-    public void remove(Plateau p)
+    public Image get_current_image(VueControleur vc)
     {
-        p.removeMachineRaw(twin);
+        return vc.icoCut;
     }
 }

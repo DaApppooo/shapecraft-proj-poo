@@ -87,15 +87,6 @@ public class Plateau extends Observable implements Runnable {
     
 
     public void setMachine(int x, int y, Machine m) {
-        if (m.getClass().getName() == "modele.plateau.MachinePartialInput")
-        {
-            db++;
-            if (db == 2)
-            {
-                db = 0;
-                return;
-            }
-        }
         if (grilleCases[x][y].machine != null)
         {
             grilleCases[x][y].machine.remove(this);
@@ -106,6 +97,9 @@ public class Plateau extends Observable implements Runnable {
         m.pos = new Point(x, y);
         m.setup(new Point(x, y), this);
         IO.println("Placed '%s' at (%d, %d)".formatted(m.getClass().getName(), x, y));
+        // for (var frame : Thread.currentThread().getStackTrace()) {
+        //     IO.println("  " + frame.toString());
+        // }
     }
 
 

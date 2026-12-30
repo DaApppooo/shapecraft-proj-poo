@@ -36,8 +36,6 @@ public class Jeu extends Thread{
         if (selected_machine != null)
         {
             plateau.setMachine(x, y, selected_machine.reset_clone());
-            var p = new Point(x, y);
-            plateau.caseALaPosition(p).getMachine().setup(p, plateau);
         }
     }
 

@@ -1,25 +1,24 @@
 package modele.plateau;
 
+import java.awt.Image;
+
 import modele.item.Item;
 import modele.item.ItemShape;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
-public class MachineStack extends Machine<ItemShape, ItemShape, ItemShape, Item> {
-    public MachinePartialInput twin;
+public class MachineStack extends MachineMultiInput {
     
     public MachineStack()
     {
-        super(2, 2, 1, Direction.North);
-        this.twin = null;
+        super(1, true);
     }
 
     @Override
     public void setup(Point p, Plateau plateau)
     {
         Point partial_pos = p.offset(dir.turnClockwise());
-        twin = new MachinePartialInput(this, dir, new Point(1, 0), partial_pos);
-        plateau.setMachine(partial_pos.x, partial_pos.y, twin);
+        spawn_partial(plateau, 0, new Point(1, 0), partial_pos);
         super.setup(p, plateau);
     }
 
@@ -32,22 +31,16 @@ public class MachineStack extends Machine<ItemShape, ItemShape, ItemShape, Item>
     }
 
     @Override
-    protected void traiter(ItemShape entree1, ItemShape entree2)
+    public void update()
     {
-        if (entree1 == null)
+        super.update();
+        if (!check_input() || !can_send())
             return;
-        if (entree2 == null)
-            return;
-        IO.println("Stack %s, %s".formatted(entree1.toString(), entree2.toString()));
-        entree1.stack(entree2);
-        sortie1(entree1);
-    }
-    
-    @Override
-    public void draw(VueControleur vc, ImagePanel panel)
-    {
-        panel.setBackground(vc.icoStack);
-        panel.setRotation(dir.getAngle());
+        var inp1 = poll_input(0);
+        var inp2 = poll_input(1);
+        IO.println("Stack %s, %s".formatted(inp1.toString(), inp2.toString()));
+        inp1.stack(inp2);
+        send(inp1);
     }
 
     // Returns the size (x, y) without rotation
@@ -58,8 +51,8 @@ public class MachineStack extends Machine<ItemShape, ItemShape, ItemShape, Item>
     }
 
     @Override
-    public void remove(Plateau p)
+    public Image get_current_image(VueControleur vc)
     {
-        p.removeMachineRaw(twin);
+        return vc.icoStack;
     }
 }

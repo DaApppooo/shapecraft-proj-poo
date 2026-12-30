@@ -45,6 +45,7 @@ public class VueControleur extends JFrame implements Observer {
     public Image icoGeneratrice;
     public Image icoStack;
     public Image icoRotation;
+    public Image icoCut;
 
     private Point mouse_hover = null;
 
@@ -90,6 +91,7 @@ public class VueControleur extends JFrame implements Observer {
         icoGeneratrice = new ImageIcon("./data/sprites/buildings/item_producer.png").getImage();
         icoStack = new ImageIcon("./data/sprites/buildings/stacker.png").getImage();
         icoRotation = new ImageIcon("./data/sprites/buildings/rotater-ccw.png").getImage();
+        icoCut = new ImageIcon("./data/sprites/buildings/cutter.png").getImage();
     }
 
     private void setKeyBindings()
@@ -112,7 +114,8 @@ public class VueControleur extends JFrame implements Observer {
         });
     }
 
-    private void placerLesComposantsGraphiques() {
+    private void placerLesComposantsGraphiques()
+    {
         setTitle("ShapeCraft");
         setResizable(true);
         setSize(sizeX * pxCase + pxBouton + 16, sizeX * pxCase); // grille + panneau de boutons à droite
@@ -205,6 +208,7 @@ public class VueControleur extends JFrame implements Observer {
         panneauMachines.add(creerBouton(icoPoubelle, null, new MachinePoubelle()));
         panneauMachines.add(creerBouton(icoStack, null, new MachineStack()));
         panneauMachines.add(creerBouton(icoRotation, null, new MachineRotation()));
+        panneauMachines.add(creerBouton(icoCut, null, new MachineCut()));
 
         JPanel panneauDroite = new JPanel(new BorderLayout());
         panneauDroite.add(panneauMachines, BorderLayout.NORTH);
@@ -214,7 +218,7 @@ public class VueControleur extends JFrame implements Observer {
     /**
      * Crée un bouton (icône ou texte) qui transmet au modèle la classe de machine choisie
      */
-    private JButton creerBouton(Image ico, String texte, final Machine<?, ?, ?, ?> classeMachine) {
+    private JButton creerBouton(Image ico, String texte, final Machine classeMachine) {
         JButton bouton = new JButton(texte);
         if (ico != null) {
             bouton.setIcon(new ImageIcon(ico.getScaledInstance(pxBouton, pxBouton, Image.SCALE_SMOOTH)));
@@ -249,7 +253,7 @@ public class VueControleur extends JFrame implements Observer {
 
                 Case c = plateau.getCases()[x][y];
 
-                Machine<?, ?, ?, ?> m = c.getMachine();
+                Machine m = c.getMachine();
 
                 if (m != null) {
                     m.draw(this, tabIP[x][y]);

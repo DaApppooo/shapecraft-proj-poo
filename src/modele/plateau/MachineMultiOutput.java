@@ -1,8 +1,6 @@
 package modele.plateau;
 
 import modele.item.ItemShape;
-import vuecontroleur.ImagePanel;
-import vuecontroleur.VueControleur;
 
 public abstract class MachineMultiOutput extends Machine
 {
@@ -14,25 +12,58 @@ public abstract class MachineMultiOutput extends Machine
         alt_outputs = new MachinePartialOutput[alt_output_count];
     }
 
+    protected void spawn_partial(
+        Plateau p,
+        int index,
+        Point sub_pos,
+        Point pos
+    ) {
+        assert alt_outputs == null;
+        alt_outputs[index] = new MachinePartialOutput(this, dir, sub_pos, pos);
+        p.setMachine(pos.x, pos.y, alt_outputs[index]);
+    }
+
+    // Checks if the output buffer is empty.
+    @Override
+    public boolean can_send()
+    {
+        assert has_output;
+        for (MachinePartialOutput machine : alt_outputs)
+        {
+            if (!machine.can_send())
+                return false;  
+        }
+        return output_buffer == null;
+    }
+
+    // Checks if the output buffer is empty.
+    public boolean can_send(int index)
+    {
+        assert has_output;
+        if (index > 0)
+            return alt_outputs[index - 1].can_send();
+        return output_buffer == null;
+    }
+
+
     // Moves `item` into the output buffer.
     public void send(int index, ItemShape item)
     {
         if (index > 0)
-            return alt_outputs[index - 1].send(item);
+        {
+            alt_outputs[index - 1].send(item);
+            return;
+        }
         assert has_output && output_buffer != null;
         output_buffer = item;
     }
 
     @Override
-    public void update()
+    public void remove(Plateau p)
     {
-        super.update();
-        // Before doing what the multi-input needs to do, we ensure every input
-        // buffer has a chance to get filled.
-        // Can cause partial inputs to be updated twice.
-        for (MachinePartialInput machine : alt_inputs)
+        for (MachinePartialOutput machinePartialOutput : alt_outputs)
         {
-            machine.update();
+            p.removeMachineRaw(machinePartialOutput);
         }
     }
 }

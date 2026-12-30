@@ -1,15 +1,17 @@
 package modele.plateau;
 
+import java.awt.Image;
+
 import modele.item.Item;
 import modele.item.ItemShape;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
-public class MachineRotation extends Machine<ItemShape, Item, ItemShape, Item> {
+public class MachineRotation extends Machine {
 
     public MachineRotation()
     {
-        super(1, 1, 1, Direction.North);
+        super(true, true);
     }
 
     @Override
@@ -21,18 +23,20 @@ public class MachineRotation extends Machine<ItemShape, Item, ItemShape, Item> {
     }
     
     @Override
-    protected void traiter(ItemShape entree1, Item entree2) {
-        if (entree1 == null)
-            return;
-        System.out.println("Rotation %s".formatted(entree1.toString()));
-        entree1.rotate();
-        sortie1(entree1);
-    }
-    
-    @Override
-    public void draw(VueControleur vc, ImagePanel panel)
+    public void update()
     {
-        panel.setBackground(vc.icoRotation);
-        panel.setRotation(dir.getAngle());
+        super.update();
+        if (!check_input() || !can_send())
+            return;
+        var input = poll_input();
+        System.out.println("Rotation %s".formatted(input.toString()));
+        input.rotate();
+        send(input);
+    }
+
+    @Override
+    public Image get_current_image(VueControleur vc)
+    {
+        return vc.icoRotation;
     }
 }

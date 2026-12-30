@@ -13,6 +13,17 @@ public abstract class MachineMultiInput extends Machine
         alt_inputs = new MachinePartialInput[alt_input_count];
     }
 
+    protected void spawn_partial(
+        Plateau p,
+        int index,
+        Point sub_pos,
+        Point pos
+    ) {
+        assert alt_inputs == null;
+        alt_inputs[index] = new MachinePartialInput(this, dir, sub_pos, pos);
+        p.setMachine(pos.x, pos.y, alt_inputs[index]);
+    }
+
     public boolean put(int index, ItemShape item)
     {
         if (index >= alt_inputs.length + 1)
@@ -75,6 +86,15 @@ public abstract class MachineMultiInput extends Machine
         for (MachinePartialInput machine : alt_inputs)
         {
             machine.update();
+        }
+    }
+
+    @Override
+    public void remove(Plateau p)
+    {
+        for (MachinePartialInput machinePartialInput : alt_inputs)
+        {
+            p.removeMachineRaw(machinePartialInput);   
         }
     }
 }

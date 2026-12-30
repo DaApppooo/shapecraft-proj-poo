@@ -11,13 +11,13 @@ import vuecontroleur.VueControleur;
  * Prototype de tapis : ne fait rien, présente simplement en sortie
  * l'ItemShape reçu à la construction (pour visualiser son rendu).
  */
-public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
+public class MachineProtoTapis extends Machine {
 
     public Direction input; // Can be different from this.dir
                             // if curved.
 
     public MachineProtoTapis() {
-        super(2, 1, 1, Direction.North);
+        super(true, true);
         this.input = Direction.North;
     }
 
@@ -39,7 +39,7 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
     public void setup(Point p, Plateau plateau)
     {
         Case case_;
-        Machine<?, ?, ?, ?> machine;
+        Machine machine;
         do
         {
             case_ = plateau.caseALaPosition(p.offset(input.flip()));
@@ -48,21 +48,28 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
             machine = case_.machine;
             if (machine == null)
                 break;
+            if (!machine.has_output)
+                break;
             // For now we only manage 1 input and 1 output so we'll just use
             // index 0 for input and output without thinking.
-            this.addInput(0, machine, 0);
+            this.connect_input(machine);
         } while (false);
 
-        // Check if self should connect with next
-        case_ = plateau.caseALaPosition(p.offset(dir));
-        if (case_ == null)
-            return;
-        machine = case_.machine;
-        if (machine == null)
-            return;
-        // For now we only manage 1 input and 1 output so we'll just use
-        // index 0 for input and output without thinking.
-        machine.addInput(0, this, 0);
+        do
+        {
+            // Check if self should connect with next
+            case_ = plateau.caseALaPosition(p.offset(dir));
+            if (case_ == null)
+                return;
+            machine = case_.machine;
+            if (machine == null)
+                return;
+            if (!machine.has_input)
+                break;
+            // For now we only manage 1 input and 1 output so we'll just use
+            // index 0 for input and output without thinking.
+            machine.connect_input(this);
+        } while (false);
     }
 
     @Override
@@ -89,15 +96,23 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
     }
 
     @Override
-    protected void traiter(Item entree1, Item entree2) {
-        if (entree1 != null)
-            System.out.println("Tapis %s".formatted(entree1.toString()));
-        sortie1(entree1);
-        sortie2(entree2);
+    public void update()
+    {
+        super.update();
+        if (check_input() && can_send())
+            send(poll_input());
     }
 
     @Override
     public void draw(VueControleur vc, ImagePanel panel)
+    {
+        super.draw(vc, panel);
+        panel.setShape(output_buffer);
+        panel.update(panel.getGraphics());
+    }
+
+    @Override
+    public Image get_current_image(VueControleur vc)
     {
         Image ico;
         var belt = this;
@@ -122,12 +137,6 @@ public class MachineProtoTapis extends Machine<Item, Item, Item, Item> {
             int image_index = (int)(System.currentTimeMillis()/1000)%(vc.icosBeltStraight.length);
             ico = vc.icosBeltStraight[image_index];
         }
-        panel.setRotation(rotation);
-        panel.setBackground(ico);
-        // var progress = 0.5f - (System.currentTimeMillis()/1000.0f)%1.f;
-        // System.out.println("Progress: %f".formatted(progress));
-        // panel.setOffset(dir.dx - progress * dir.dx, dir.dy - progress * dir.dy);
-        panel.setShape((ItemShape)belt.getSortie1());
-        panel.update(panel.getGraphics());
+        return ico;
     }
 }

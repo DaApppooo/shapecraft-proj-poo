@@ -1,37 +1,37 @@
 package modele.plateau;
 
+import java.awt.Image;
+
 import modele.item.Item;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
-public class MachinePoubelle<T extends Item> extends Machine<T, Item, Item, Item> {
+public class MachinePoubelle extends Machine {
 
-    public MachinePoubelle() {
-        super(2, 1, 0, Direction.North);
+    public MachinePoubelle()
+    {
+        super(true, false);
     }
 
     @Override
-    public MachinePoubelle<T> reset_clone()
+    public MachinePoubelle reset_clone()
     {
-        var res = new MachinePoubelle<T>();
+        var res = new MachinePoubelle();
         res.dir = dir;
         return res;
     }
 
     @Override
-    protected void traiter(T entree1, Item entree2) {
-        if (entree1 == null)
-            return;
-        System.out.println("Destruction de " + entree1.toString());
-        sortie1(entree1);
-        sortie2(entree2);
+    public void update()
+    {
+        super.update();
+        if (check_input())
+            poll_input();
     }
 
-
     @Override
-    public void draw(VueControleur vc, ImagePanel panel)
+    public Image get_current_image(VueControleur vc)
     {
-        panel.setBackground(vc.icoPoubelle);
-        panel.setRotation(dir.getAngle());
+        return vc.icoPoubelle;
     }
 }
