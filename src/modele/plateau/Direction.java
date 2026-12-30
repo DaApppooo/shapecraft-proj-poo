@@ -44,16 +44,14 @@ public enum Direction {
     }
     public int asIndex()
     {
-        if (this == North)
-            return 0;
-        else if (this == East)
-            return 1;
-        else if (this == South)
-            return 2;
-        else if (this == West)
-            return 3;
-        else
-            throw new RuntimeException("Invalid direction. No index associated.");
+        return switch (this)
+        {
+            case North -> 0;
+            case East -> 1;
+            case South -> 2;
+            case West -> 3;
+            default -> throw new RuntimeException("Invalid direction. No index associated.");
+        };
     }
     public double getAngle()
     {
