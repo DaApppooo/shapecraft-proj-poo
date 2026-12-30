@@ -184,21 +184,21 @@ public class ItemShape extends Item {
 
     public void inversion()
     {
-        int NUM = 2; //number of HALF shape per layer
-        int layer_number = tabSubShapes.size()/NUM;
-
         //parcourir every layers
-        for (int i=0; i<layer_number; i+=NUM){
-
+        for (int i=0; i<tabSubShapes.size(); i+=2){
             //[A][B] -> [B][A]
 
             //get datas of A
             SubShape shapeA = tabSubShapes.get(i);
             Color colorA = tabColors.get(i);
 
+            //get datas of B
+            SubShape shapeB = tabSubShapes.get(i+1);
+            Color colorB = tabColors.get(i+1);
+
             //set for bloc A
-            tabSubShapes.set(i, tabSubShapes.get(i+1));
-            tabColors.set(i, tabColors.get(i+1));
+            tabSubShapes.set(i, shapeB);
+            tabColors.set(i, colorB);
 
             //set for bloc B
             tabSubShapes.set(i+1, shapeA);
