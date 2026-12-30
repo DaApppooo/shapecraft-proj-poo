@@ -1,17 +1,10 @@
 package modele.plateau;
 
-import modele.item.Item;
 import modele.item.ItemShape;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
-import javax.swing.text.Position;
-
 import java.awt.Image;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.Queue;
-import java.util.function.Function;
 
 /**
  * Une machine universelle, paramétrée par les types d'Item qu'elle
@@ -38,7 +31,8 @@ import java.util.function.Function;
  * sortie1()/sortie2() ; executer() est entièrement générique et commun
  * à toutes les machines.
  */
-public abstract class Machine {
+public abstract class Machine
+{
 
     private Machine input_machine;
 
@@ -189,7 +183,7 @@ public abstract class Machine {
     public void draw(VueControleur vc, ImagePanel panel)
     {
         panel.setBackground(get_current_image(vc));
-        panel.setRotation(dir.getAngle());
+        panel.setRotation(input_dir().getAngle());
     }
 
     // Called when replaced by another machine or removed from the map.
