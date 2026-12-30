@@ -2,7 +2,8 @@ package modele.item;
 
 import java.awt.*;
 
-public enum SubShape {
+public enum SubShape
+{
     Circle, Carre, Fan, Star, None;
 
     public void draw(Graphics2D g, Rectangle rect)

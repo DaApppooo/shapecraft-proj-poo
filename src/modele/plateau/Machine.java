@@ -71,7 +71,7 @@ public abstract class Machine {
             machine = case_.machine;
             if (machine == null)
                 break;
-            if (machine.has_output)
+            if (!machine.has_output)
                 break;
             this.connect_input(machine);
             break;
@@ -86,7 +86,7 @@ public abstract class Machine {
             machine = case_.machine;
             if (machine == null)
                 break;
-            if (machine.has_input)
+            if (!machine.has_input)
                 break;
             machine.connect_input(this);
             break;
