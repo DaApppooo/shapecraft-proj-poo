@@ -1,6 +1,7 @@
 package modele.item;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class ItemShape extends Item {
@@ -118,6 +119,51 @@ public class ItemShape extends Item {
     { // ShapeSup est empilé sur this
         tabSubShapes.addAll(shape_sup.tabSubShapes);
         tabColors.addAll(shape_sup.tabColors);
+    }
+
+    // Concat 'this' with 'shape' and puts the result in 'this'.
+    // Returns true if the operation succeeded, false otherwise.
+    // (because some shapes cannot be concatenated together)
+    public boolean concat(ItemShape other)
+    {
+        // First pass is to check that it's possible.
+        for (int layer = 0; layer < Math.min(layer_count(), other.layer_count()); layer++)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                if (
+                    tabSubShapes.get(layer*4+i) != SubShape.None
+                &&  other.tabSubShapes.get(layer*4+i) != SubShape.None
+                ) {
+                    return false;
+                }
+            }
+        }
+
+        // Second pass we actually do it.
+        for (int layer = 0; layer < Math.min(this.layer_count(), other.layer_count()); layer++)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                if (
+                    tabSubShapes.get(layer*4+i) == SubShape.None
+                ) {
+                    tabSubShapes.set(layer*4+i, other.tabSubShapes.get(layer+4*i));
+                    tabColors.set(layer*4+i, other.tabColors.get(layer+4*i));
+                }
+            }
+        }
+        // Add superfluous layers
+        if (other.layer_count() > this.layer_count())
+        {
+            tabSubShapes.addAll(
+                other.tabSubShapes.subList(this.layer_count()*4, other.layer_count()*4)
+            );
+            tabColors.addAll(
+                other.tabColors.subList(this.layer_count()*4, other.layer_count()*4)
+            );
+        }
+        return true;
     }
 
     public ItemShape cut()

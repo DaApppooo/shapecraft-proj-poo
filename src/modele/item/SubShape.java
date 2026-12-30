@@ -14,8 +14,8 @@ public enum SubShape
             case Circle -> g.fillOval(
                     rect.x + rect.width/2,
                     rect.y + rect.height/2,
-                    rect.width/2,
-                    rect.height/2
+                    rect.width,
+                    rect.height
             );
             default -> throw new RuntimeException("TODO");
         }
