@@ -183,6 +183,30 @@ public class ItemShape extends Item {
         return new ItemShape(cutted_subshapes, tabColors);
     }
 
+    public void inversion()
+    {
+        int NUM = 2; //number of HALF shape per layer
+        int layer_number = tabSubShapes.size()/NUM;
+
+        //parcourir every layers
+        for (int i=0; i<layer_number; i+=NUM){
+
+            //[A][B] -> [B][A]
+
+            //get datas of A
+            SubShape shapeA = tabSubShapes.get(i);
+            Color colorA = tabColors.get(i);
+
+            //set for bloc A
+            tabSubShapes.set(i, tabSubShapes.get(i+1));
+            tabColors.set(i, tabColors.get(i+1));
+
+            //set for bloc B
+            tabSubShapes.set(i+1, shapeA);
+            tabColors.set(i+1, colorA);
+        }
+    }
+
     public void color(Color c)
     {
         for (int i = 0; i < 4; i++)
