@@ -1,7 +1,7 @@
 package vuecontroleur;
 
-import modele.item.ItemShape;
-import modele.item.SubShape;
+import modele.item.Item;
+import modele.item.Shape;
 
 import javax.swing.*;
 import java.awt.*;
@@ -11,7 +11,7 @@ public class ImagePanel extends JPanel
     private Image imgBackground;
     private Image imgFront;
     private String texte;
-    private ItemShape shape;
+    private Item shape;
     private double angle;
     private float xoffset;
     private float yoffset;
@@ -58,7 +58,7 @@ public class ImagePanel extends JPanel
         texte = _texte;
     }
 
-    public void setShape(ItemShape _shape)
+    public void setShape(Item _shape)
     {
         shape = _shape;
     }
@@ -129,6 +129,10 @@ public class ImagePanel extends JPanel
             FontMetrics fm = g.getFontMetrics(font);
             int texteX = (getWidth() - fm.stringWidth(texte)) / 2;
             int texteY = (getHeight() - fm.getHeight()) / 2 + fm.getAscent();
+            if (shape != null)
+            {
+                texteY -= 20;
+            }
             g.drawString(texte, texteX, texteY);
         }
 
@@ -136,21 +140,27 @@ public class ImagePanel extends JPanel
         {
             for (int j = 0; j < shape.layer_count(); j++)
             {
-                SubShape[] tabS = shape.getSubShapes(j);
+                Shape[] tabS = shape.getSubShapes(j);
                 modele.item.Color[] tabC = shape.getColors(j);
 
                 for (int i = 0; i < 4; i++)
                 {
                     // C'est quant même bcp plus clean comme ça nn ?
-                    SubShape ss = tabS[i];
+                    Shape ss = tabS[i];
 
-                    if (ss != SubShape.None)
+                    if (ss != Shape.None)
                     {
                         g.setColor(tabC[i].color);
 
+                        int shapeY = yFront + (heigthFront / 2) * ((i >> 1) & 1) + j;
+                        if (texte != null)
+                        {
+                            shapeY += 5;
+                        }
+
                         ss.draw(g, new Rectangle(
                                 xFront + (widthFront / 2) * ((i & 1) ^ ((i >> 1) & 1)) + j,
-                                yFront + (heigthFront / 2) * ((i >> 1) & 1) + j,
+                                shapeY,
                                 widthFront / 2,
                                 heigthFront / 2
                         ));

@@ -19,6 +19,8 @@ public enum Color {
 
     public Color mix(Color other)
     {
+        if (other == null)
+            return this;
         return switch (this)
         {
             case White -> other;

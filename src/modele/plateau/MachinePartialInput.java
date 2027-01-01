@@ -3,7 +3,7 @@ package modele.plateau;
 import java.awt.Image;
 
 import modele.item.Item;
-import modele.item.ItemShape;
+import modele.item.Item;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 

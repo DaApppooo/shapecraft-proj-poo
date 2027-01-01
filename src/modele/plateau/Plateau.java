@@ -8,8 +8,7 @@ package modele.plateau;
 
 
 import modele.item.Color;
-import modele.item.ItemColor;
-import modele.item.ItemShape;
+import modele.item.Item;
 
 import java.util.HashMap;
 import java.util.Observable;
@@ -19,18 +18,13 @@ public class Plateau extends Observable implements Runnable {
 
     public static final int SIZE_X = 16;
     public static final int SIZE_Y = 16;
-    int db = 0;
 
 
     private HashMap<Case, Point> map = new HashMap<Case, Point>(); // permet de récupérer la position d'une case à partir de sa référence
     private Case[][] grilleCases = new Case[SIZE_X][SIZE_Y]; // permet de récupérer une case à partir de ses coordonnées
 
     public Plateau() {
-        initPlateauVide();
-    }
-
-    public Case[][] getCases() {
-        return grilleCases;
+        initPlateau();
     }
 
     public Case getCase(Case source, Direction d) {
@@ -38,7 +32,7 @@ public class Plateau extends Observable implements Runnable {
         return caseALaPosition(new Point(p.offset(d)));
     }
 
-    private void initPlateauVide()
+    private void initPlateau()
     {
         for (int x = 0; x < SIZE_X; x++) {
             for (int y = 0; y < SIZE_Y; y++) {
@@ -49,19 +43,24 @@ public class Plateau extends Observable implements Runnable {
                 if (cx * cy >= (SIZE_X - 4))
                 {
                     if (x >= y)
-                        grilleCases[x][y].gisement = new ItemShape("Ow------");
+                        grilleCases[x][y].gisement = new Item("OwCr----");
                     else
-                        grilleCases[x][y].gisement = new ItemShape("Cg------");
+                        grilleCases[x][y].gisement = new Item("Cg------");
                 }
                 else if (-cx * cy >= (SIZE_X - 4))
                 {
                     if (x >= y)
-                        grilleCases[x][y].gisement = new ItemShape("Cr------");
+                        grilleCases[x][y].gisement = new Item("Cr------");
                     else
-                        grilleCases[x][y].gisement = new ItemShape("Cb------");
+                        grilleCases[x][y].gisement = new Item("Cb------");
                 }
             }
         }
+        
+        grilleCases[SIZE_X/2 - 4][SIZE_Y/2].machine = new MachineGoal(new Item("CbCbCbCb"), 500);
+        grilleCases[SIZE_X/2    ][SIZE_Y/2].machine = new MachineGoal(new Item("CgOwCgOw"), 500);
+        grilleCases[SIZE_X/2 + 4][SIZE_Y/2].machine = new MachineGoal(new Item("CpOyCBCc"), 1000);
+        
     }
 
     public void removeMachine(Point p)
@@ -96,7 +95,6 @@ public class Plateau extends Observable implements Runnable {
         notifyObservers();
         m.pos = new Point(x, y);
         m.setup(new Point(x, y), this);
-        IO.println("Placed '%s' at (%d, %d)".formatted(m.getClass().getName(), x, y));
         // for (var frame : Thread.currentThread().getStackTrace()) {
         //     IO.println("  " + frame.toString());
         // }

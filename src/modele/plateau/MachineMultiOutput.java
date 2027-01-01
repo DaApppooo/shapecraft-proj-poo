@@ -1,6 +1,6 @@
 package modele.plateau;
 
-import modele.item.ItemShape;
+import modele.item.Item;
 
 public abstract class MachineMultiOutput extends Machine
 {
@@ -47,7 +47,7 @@ public abstract class MachineMultiOutput extends Machine
 
 
     // Moves `item` into the output buffer.
-    public void send(int index, ItemShape item)
+    public void send(int index, Item item)
     {
         if (index > 0)
         {

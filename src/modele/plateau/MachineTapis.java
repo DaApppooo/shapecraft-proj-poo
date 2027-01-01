@@ -2,17 +2,15 @@ package modele.plateau;
 
 import java.awt.Image;
 
+import modele.item.Item;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
-/**
- * Prototype de tapis : ne fait rien, présente simplement en sortie
- * l'ItemShape reçu à la construction (pour visualiser son rendu).
- */
 public class MachineTapis extends Machine {
 
     public Direction input; // Can be different from this.dir
                             // if curved.
+    private Item draw_buffer;
 
     public MachineTapis() {
         super(true, true);
@@ -98,15 +96,24 @@ public class MachineTapis extends Machine {
     {
         super.update();
         if (check_input() && can_send())
-            send(poll_input());
+            draw_buffer = poll_input();
     }
 
     @Override
     public void draw(VueControleur vc, ImagePanel panel)
     {
         super.draw(vc, panel);
-        panel.setShape(output_buffer);
+        if (output_buffer == null)
+            panel.setShape(draw_buffer);
+        else
+            panel.setShape(output_buffer);
         panel.update(panel.getGraphics());
+        if (can_send())
+        {
+            send(draw_buffer);
+            draw_buffer = null;
+            update();
+        }
     }
 
     @Override

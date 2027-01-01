@@ -3,7 +3,7 @@ package modele.plateau;
 import java.awt.Image;
 
 import modele.item.Item;
-import modele.item.ItemShape;
+import modele.item.Item;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
@@ -38,7 +38,6 @@ public class MachineStack extends MachineMultiInput {
             return;
         var inp1 = poll_input(0);
         var inp2 = poll_input(1);
-        IO.println("Stack %s, %s".formatted(inp1.toString(), inp2.toString()));
         inp1.stack(inp2);
         send(inp1);
     }
@@ -53,6 +52,7 @@ public class MachineStack extends MachineMultiInput {
     @Override
     public Image get_current_image(VueControleur vc)
     {
-        return vc.icoStack;
+        // return vc.icoStack;
+        throw new UnsupportedOperationException("MachineStack was removed because it's useless.");
     }
 }

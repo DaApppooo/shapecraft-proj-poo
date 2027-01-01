@@ -26,7 +26,6 @@ public class MachineInversion extends Machine {
         if (!check_input() || !can_send())
             return;
         var input = poll_input();
-        System.out.println("Inversion %s".formatted(input.toString()));
         input.inversion();
         send(input);
     }

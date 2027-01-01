@@ -2,9 +2,6 @@ package modele.plateau;
 
 import java.awt.Image;
 
-import modele.item.Item;
-import modele.item.ItemShape;
-import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
 public class MachineRotation extends Machine {
@@ -29,7 +26,6 @@ public class MachineRotation extends Machine {
         if (!check_input() || !can_send())
             return;
         var input = poll_input();
-        System.out.println("Rotation %s".formatted(input.toString()));
         input.rotate();
         send(input);
     }

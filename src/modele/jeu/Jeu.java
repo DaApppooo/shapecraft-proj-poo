@@ -4,8 +4,6 @@ import modele.plateau.*;
 
 import java.lang.reflect.InvocationTargetException;
 
-import modele.item.ItemChaine;
-
 public class Jeu extends Thread
 {
     private Plateau plateau;
@@ -39,17 +37,11 @@ public class Jeu extends Thread
         }
     }
 
-    /** Appelée par le contrôleur lorsque la souris, bouton enfoncé, entre dans la case (x, y) */
-    public void slide(int x, int y)
-    {
-        System.out.println("glisser case : " + x + ", " + y);
-    }
-
     /** Appelée par le contrôleur lors d'un clic sur un bouton du panneau de machines */
-    public void choisirMachine(Machine classeMachine)
+    public void choisirMachine(Machine machine)
     {
-        System.out.println("machine choisie : " + classeMachine.getClass().getSimpleName());
-        selected_machine = classeMachine;
+        System.out.println("machine choisie : " + machine.getClass().getSimpleName());
+        selected_machine = machine;
     }
 
     public void run()

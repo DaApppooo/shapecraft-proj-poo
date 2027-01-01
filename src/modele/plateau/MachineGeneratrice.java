@@ -3,12 +3,12 @@ package modele.plateau;
 import java.awt.Image;
 
 import modele.item.Item;
-import modele.item.ItemShape;
+import modele.item.Item;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
 public class MachineGeneratrice extends Machine {
-    public ItemShape gisement;
+    public Item gisement;
     
     public MachineGeneratrice()
     {
@@ -30,7 +30,7 @@ public class MachineGeneratrice extends Machine {
         var case_ = plat.caseALaPosition(p);
         if (case_.gisement != null)
         {
-            gisement = (ItemShape)case_.gisement;
+            gisement = (Item)case_.gisement;
             System.out.println(String.format("MachineGen posee sur %s", gisement.toString()));
         }
     }
@@ -44,7 +44,7 @@ public class MachineGeneratrice extends Machine {
         if (can_send())
         {
             send(gisement.clone());
-            System.out.println("Génération d'un " + gisement.toString());
+            // System.out.println("Génération d'un " + gisement.toString());
         }
     }
 

@@ -1,6 +1,6 @@
 package modele.plateau;
 
-import modele.item.ItemShape;
+import modele.item.Item;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
@@ -25,7 +25,7 @@ public abstract class MachineMultiInput extends Machine
         p.setMachine(pos.x, pos.y, alt_inputs[index]);
     }
 
-    public boolean put(int index, ItemShape item)
+    public boolean put(int index, Item item)
     {
         if (index >= alt_inputs.length + 1)
             return false;
@@ -60,7 +60,7 @@ public abstract class MachineMultiInput extends Machine
     }
     
     // Retrieve the value from the input buffer and empty that buffer.
-    public ItemShape poll_input(int index)
+    public Item poll_input(int index)
     {
         if (index > 0)
             return alt_inputs[index - 1].poll_input();
@@ -71,7 +71,7 @@ public abstract class MachineMultiInput extends Machine
     }
 
     // If the input should not be taken out from the input buffer, you can put it back.
-    public void put_back(int index, ItemShape item)
+    public void put_back(int index, Item item)
     {
         if (index > 0)
         {

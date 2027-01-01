@@ -1,6 +1,6 @@
 package modele.plateau;
 
-import modele.item.ItemShape;
+import modele.item.Item;
 import vuecontroleur.ImagePanel;
 import vuecontroleur.VueControleur;
 
@@ -37,8 +37,8 @@ public abstract class Machine
     private Machine input_machine;
 
     // MAIN BUFFERS
-    protected ItemShape input_buffer;
-    protected ItemShape output_buffer;
+    protected Item input_buffer;
+    protected Item output_buffer;
     public boolean has_input;
     public boolean has_output;
 
@@ -59,7 +59,7 @@ public abstract class Machine
         Machine machine;
         while (has_input)
         {
-            case_ = plateau.caseALaPosition(p.offset(dir.flip()));
+            case_ = plateau.caseALaPosition(p.offset(input_dir().flip()));
             if (case_ == null)
                 break;
             machine = case_.machine;
@@ -108,7 +108,7 @@ public abstract class Machine
     }
 
     // Try putting item in machine. If fails, returns false, otherwise returns true.
-    public boolean put(ItemShape item)
+    public boolean put(Item item)
     {
         if (has_input && input_buffer == null)
         {
@@ -125,7 +125,7 @@ public abstract class Machine
     }
     
     // Retrieve the value from the input buffer and empty that buffer.
-    public ItemShape poll_input()
+    public Item poll_input()
     {
         assert has_input;
         var res = input_buffer;
@@ -134,7 +134,7 @@ public abstract class Machine
     }
 
     // If the input should not be taken out from the input buffer, you can put it back.
-    public void put_back(ItemShape item)
+    public void put_back(Item item)
     {
         assert has_input;
         input_buffer = item;
@@ -148,7 +148,7 @@ public abstract class Machine
     }
 
     // Moves `item` into the output buffer.
-    public void send(ItemShape item)
+    public void send(Item item)
     {
         assert has_output;
         output_buffer = item;

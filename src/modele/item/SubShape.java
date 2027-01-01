@@ -1,23 +1,32 @@
 package modele.item;
 
-import java.awt.*;
-
-public enum SubShape
+public class SubShape
 {
-    Circle, Carre, Fan, Star, None;
+    public Color color;
+    public Shape shape;
 
-    public void draw(Graphics2D g, Rectangle rect)
+    public SubShape()
     {
-        switch (this)
-        {
-            case Carre -> g.fillRect(rect.x, rect.y, rect.width, rect.height);
-            case Circle -> g.fillOval(
-                    rect.x,
-                    rect.y,
-                    rect.width,
-                    rect.height
-            );
-            default -> throw new RuntimeException("TODO");
-        }
+        this.color = null;
+        this.shape = Shape.None;
+    }
+
+    public SubShape(Color color, Shape shape)
+    {
+        this.color = color;
+        this.shape = shape;
+    }
+
+    public SubShape clone()
+    {
+        return new SubShape(color, shape);
+    }
+
+    public String toString()
+    {
+        return "SubShape(shape=%s, color=%s)".formatted(
+            shape.toString(),
+            color == null ? "null" : color.toString()
+        );
     }
 }

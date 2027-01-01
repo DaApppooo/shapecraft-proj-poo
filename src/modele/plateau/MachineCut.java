@@ -33,7 +33,6 @@ public class MachineCut extends MachineMultiOutput {
         if (!check_input() || !can_send())
             return;
         var input = poll_input();
-        IO.println("Cut %s".formatted(input.toString()));
         send(1, input.cut());
         send(0, input);
     }

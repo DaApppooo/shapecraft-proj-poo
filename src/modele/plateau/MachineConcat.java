@@ -35,7 +35,6 @@ public class MachineConcat extends MachineMultiInput {
             return;
         var inp1 = poll_input(0);
         var inp2 = poll_input(1);
-        System.out.println("Concat %s + %s".formatted(inp1.toString(), inp2.toString()));
         if (inp1.concat(inp2))
             send(inp1);
         else
@@ -55,7 +54,7 @@ public class MachineConcat extends MachineMultiInput {
     @Override
     public Image get_current_image(VueControleur vc)
     {
-        return vc.icoMixer;
+        return vc.icoConcat;
     }
 }
 

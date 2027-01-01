@@ -8,17 +8,13 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.Observable;
 import java.util.Observer;
 import javax.swing.*;
-import javax.swing.plaf.basic.BasicInternalFrameTitlePane;
 
 import modele.item.Item;
-import modele.item.ItemChaine;
-import modele.item.ItemShape;
 import modele.jeu.Jeu;
 import modele.plateau.*;
 
@@ -43,11 +39,14 @@ public class VueControleur extends JFrame implements Observer {
     public Image icoPoubelle;
     public Image icoMine;
     public Image icoGeneratrice;
-    public Image icoStack;
+    // public Image icoStack;
     public Image icoRotation;
     public Image icoCut;
     public Image icoInverter;
+    public Image icoConcat;
     public Image icoMixer;
+    public Image icoGoal;
+    public Image icoUnderground;
 
     private Point mouse_hover = null;
 
@@ -91,11 +90,14 @@ public class VueControleur extends JFrame implements Observer {
         icoPoubelle = new ImageIcon("./data/sprites/buildings/trash.png").getImage();
         icoMine = new ImageIcon("./data/sprites/buildings/miner.png").getImage();
         icoGeneratrice = new ImageIcon("./data/sprites/buildings/item_producer.png").getImage();
-        icoStack = new ImageIcon("./data/sprites/buildings/stacker.png").getImage();
+        // icoStack = new ImageIcon("./data/sprites/buildings/stacker.png").getImage();
         icoRotation = new ImageIcon("./data/sprites/buildings/rotater-ccw.png").getImage();
         icoCut = new ImageIcon("./data/sprites/buildings/cutter.png").getImage();
         icoInverter = new ImageIcon("./data/sprites/buildings/inverter.png").getImage();
+        icoConcat = new ImageIcon("./data/sprites/buildings/stacker.png").getImage();
         icoMixer = new ImageIcon("./data/sprites/buildings/mixer.png").getImage();
+        icoGoal = new ImageIcon("./data/sprites/buildings/goal_acceptor.png").getImage();
+        icoUnderground = new ImageIcon("./data/sprites/buildings/underground_belt.png").getImage();
     }
 
     private void setKeyBindings()
@@ -153,7 +155,7 @@ public class VueControleur extends JFrame implements Observer {
                         update(plateau, iP);
                         if (mousePressed)
                         {
-                            jeu.slide(xx, yy);
+                            // jeu.slide(xx, yy);
                         }
                     }
 
@@ -188,11 +190,13 @@ public class VueControleur extends JFrame implements Observer {
         panneauMachines.add(creerBouton(icosBeltRight[0], null, MachineTapis.new_turn_right()));
         panneauMachines.add(creerBouton(icosBeltLeft[0], null, MachineTapis.new_turn_left()));
         panneauMachines.add(creerBouton(icoPoubelle, null, new MachinePoubelle()));
-        panneauMachines.add(creerBouton(icoStack, null, new MachineStack()));
+        // panneauMachines.add(creerBouton(icoStack, null, new MachineStack()));
         panneauMachines.add(creerBouton(icoRotation, null, new MachineRotation()));
         panneauMachines.add(creerBouton(icoCut, null, new MachineCut()));
         panneauMachines.add(creerBouton(icoInverter, null, new MachineInversion()));
-        panneauMachines.add(creerBouton(icoMixer, null, new MachineConcat()));
+        panneauMachines.add(creerBouton(icoConcat, null, new MachineConcat()));
+        panneauMachines.add(creerBouton(icoMixer, null, new MachineMixer()));
+        panneauMachines.add(creerBouton(icoUnderground, null, new MachineUnderground()));
 
         JPanel panneauDroite = new JPanel(new BorderLayout());
         panneauDroite.add(panneauMachines, BorderLayout.NORTH);
@@ -235,7 +239,7 @@ public class VueControleur extends JFrame implements Observer {
 
                 tabIP[x][y].setTexte(null);
 
-                Case c = plateau.getCases()[x][y];
+                Case c = plateau.caseALaPosition(new Point(x, y));
 
                 Machine m = c.getMachine();
 
@@ -244,7 +248,7 @@ public class VueControleur extends JFrame implements Observer {
                     tabIP[x][y].setSize(m.draw_size());
                     tabIP[x][y].setSubPos(m.draw_sub_pos());
                 } else if (c.getGisement() != null) {
-                    tabIP[x][y].setShape((ItemShape)c.getGisement());
+                    tabIP[x][y].setShape((Item)c.getGisement());
                 }
 
                 if (mouse_hover != null && jeu.selected_machine != null

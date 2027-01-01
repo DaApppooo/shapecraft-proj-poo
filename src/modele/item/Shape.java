@@ -1,0 +1,23 @@
+package modele.item;
+
+import java.awt.*;
+
+public enum Shape
+{
+    Circle, Carre, Fan, Star, None;
+
+    public void draw(Graphics2D g, Rectangle rect)
+    {
+        switch (this)
+        {
+            case Carre -> g.fillRect(rect.x, rect.y, rect.width, rect.height);
+            case Circle -> g.fillOval(
+                    rect.x,
+                    rect.y,
+                    rect.width,
+                    rect.height
+            );
+            default -> throw new RuntimeException("TODO");
+        }
+    }
+}
