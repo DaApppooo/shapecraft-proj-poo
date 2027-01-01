@@ -185,7 +185,7 @@ public class Item
 
         for (int i=0; i<tabSubShapes.size(); i++)
         {
-            boolean this_keep = (((i+1)%2)-1)<0;
+            boolean this_keep = ((i+1)%4)<=1;//(((i+1)%2)-1)<0;
 
             if (this_keep){
                 cutted_subshapes.set(i, new SubShape());
@@ -198,19 +198,19 @@ public class Item
 
     public void inversion()
     {
-        int NUM = 2; //number of HALF shape per layer
-        int layer_number = tabSubShapes.size()/NUM;
-
         //parcourir every layers
-        for (int i=0; i<layer_number; i+=NUM){
+        for (int i=0; i<tabSubShapes.size(); i+=2){
 
             //[A][B] -> [B][A]
 
             //get datas of A
             SubShape shapeA = tabSubShapes.get(i);
 
+            //get datas of B
+            SubShape shapeB = tabSubShapes.get(i+1);
+
             //set for bloc A
-            tabSubShapes.set(i, tabSubShapes.get(i+1));
+            tabSubShapes.set(i, shapeB);
 
             //set for bloc B
             tabSubShapes.set(i+1, shapeA);
